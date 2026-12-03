@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+*.jks
+keystore.properties
+.idea/
+*.iml
+
+.kotlin/
+*.apk
+
+# Phone system dumps (contain personal device data)
+docs/battery-*.txt

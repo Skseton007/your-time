@@ -1,0 +1,54 @@
+{
+  "_comment": "Detection rules per app. Edit THIS file when YouTube/Instagram change their screens. ids = view-id names without the package, descs = content descriptions, texts = visible text, minYFrac = only nodes whose top lies below this fraction of the screen height. A copy at <app files dir>/rules.json overrides this one (Settings > Developer mode > Reload rules).",
+  "version": 1,
+  "apps": {
+    "com.google.android.youtube": {
+      "label": "YouTube",
+      "reelsTab":       { "descs": ["Shorts"], "texts": ["Shorts"], "minYFrac": 0.85 },
+      "reelsScreen":    { "ids": ["reel_recycler", "reel_player_page_container", "reel_watch_fragment_root", "shorts_player_container"] },
+      "keyBy": "rules",
+      "reelCaption":    { "ids": ["reel_player_footer_container", "reel_dyn_headline", "shorts_caption", "reel_multi_format_link"] },
+      "reelCreator":    { "ids": ["reel_channel_bar", "channel_name", "shorts_channel_name"], "descPrefixes": ["Go to channel "] },
+      "shelves":        { "texts": ["Shorts"], "ids": ["reel_shelf", "shorts_shelf"], "descSuffixes": ["- play Short"], "minYFrac": 0.0, "headerCoverHeightFrac": 0.42 },
+      "feedCards":      { "ids": [] },
+      "feedLists":      { "classes": ["android.support.v7.widget.RecyclerView", "androidx.recyclerview.widget.RecyclerView"] },
+      "watchScreen":    { "ids": ["watch_player", "player_view", "watch_while_layout"] },
+      "watchTitle":     { "ids": ["video_title", "title"] },
+      "allowedScreens": { "texts": ["Liked videos", "Saved videos", "Watch later"] },
+      "linkOpen":       { "enabled": true, "launchWindowMs": 4500 }
+    },
+    "com.instagram.android": {
+      "label": "Instagram",
+      "keyBy": "rules",
+      "postStart":  { "ids": ["row_feed_profile_header"] },
+      "postIgnore": { "ids": ["reels_tray_container", "gap_binder_group"] },
+      "reelsTab":       { "descs": ["Reels"], "ids": ["clips_tab"], "minYFrac": 0.85 },
+      "reelsScreen":    { "ids": ["clips_viewer_view_pager", "clips_viewer_container", "clips_video_container"] },
+      "reelCaption":    { "ids": ["clips_caption_component", "clips_caption_text", "clips_media_caption"] },
+      "reelCreator":    { "ids": ["clips_author_username", "clips_author_info_component"], "descPrefixes": ["Reel by "] },
+      "shelves":        { "ids": [] },
+      "feedCards":      { "ids": [] },
+      "feedLists":      { "classes": ["androidx.recyclerview.widget.RecyclerView"] },
+      "watchScreen":    { "ids": [] },
+      "watchTitle":     { "ids": [] },
+      "allowedScreens": { "texts": ["Saved", "Liked posts", "Your likes"] },
+      "linkOpen":       { "enabled": true, "launchWindowMs": 4500 }
+    },
+    "com.seep.muka": {
+      "label": "Muka",
+      "keyBy": "rules",
+      "generic": true,
+      "reelsTab":       { "ids": ["tab_shorts"], "descs": ["Shorts"], "minYFrac": 0.85 },
+      "reelsScreen":    { "ids": ["v_shorts_container"] },
+      "reelCaption":    { "ids": ["tvDesc"] },
+      "reelCreator":    { "ids": ["tvChannelName"] },
+      "shelves":        { "ids": ["s_container"] },
+      "feedCards":      { "ids": [] },
+      "feedLists":      { "classes": ["androidx.recyclerview.widget.RecyclerView"] },
+      "watchScreen":    { "ids": [] },
+      "watchTitle":     { "ids": [] },
+      "allowedScreens": { "texts": [] },
+      "linkOpen":       { "enabled": true, "launchWindowMs": 4500 }
+    }
+  }
+}

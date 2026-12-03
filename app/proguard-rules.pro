@@ -1,0 +1,2 @@
+-keep class com.yourtime.app.service.** { *; }
+-dontwarn org.jetbrains.annotations.**

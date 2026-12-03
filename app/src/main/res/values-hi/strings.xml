@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Your Time</string>
+    <string name="service_description">Your Time आपके चुने हुए ऐप्स में स्क्रीन पर दिखने वाला टेक्स्ट (टाइटल, कैप्शन, क्रिएटर के नाम, टैब के नाम) ही पढ़ता है, ताकि रील्स और शॉर्ट्स को कंट्रोल कर सके। यह पासवर्ड या अकाउंट का कोई डेटा नहीं पढ़ता और पूरी तरह ऑफ़लाइन चलता है।</string>
+
+    <string name="tab_home">होम</string>
+    <string name="tab_apps">ऐप्स</string>
+    <string name="tab_keywords">कीवर्ड</string>
+    <string name="tab_stats">आँकड़े</string>
+    <string name="tab_settings">सेटिंग्स</string>
+
+    <string name="ok">ठीक है</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="save">सेव करें</string>
+    <string name="add">जोड़ें</string>
+    <string name="add_anyway">फिर भी जोड़ें</string>
+    <string name="remove">हटाएँ</string>
+    <string name="back">वापस</string>
+    <string name="next">आगे</string>
+    <string name="start">शुरू करें</string>
+    <string name="finish">पूरा करें</string>
+    <string name="search">खोजें</string>
+    <string name="added">जोड़ा गया</string>
+    <string name="continue_label">आगे बढ़ें</string>
+    <string name="pending_fmt">%1$s — %2$d सेकंड में</string>
+
+    <string name="pk_master">सुरक्षा बंद हो रही है</string>
+    <string name="pk_focus">फ़ोकस मोड बंद हो रहा है</string>
+    <string name="pk_remove_app">ऐप हटाया जा रहा है</string>
+    <string name="pk_relax_mode">मोड ढीला किया जा रहा है</string>
+    <string name="pk_global">ग्लोबल रील्स मोड बदला जा रहा है</string>
+    <string name="pk_restore">ऐप्स के पिछले मोड वापस लाए जा रहे हैं</string>
+    <string name="countdown_label">बदलाव लागू होने से पहले की उल्टी गिनती (सेकंड)</string>
+    <string name="countdown_hint">डिफ़ॉल्ट 30। कम से कम 5।</string>
+    <string name="pk_filter_off">कीवर्ड फ़िल्टर बंद हो रहा है</string>
+    <string name="pk_remove_kw">कीवर्ड हटाया जा रहा है</string>
+    <string name="pk_sched_off">शेड्यूल बंद हो रहा है</string>
+    <string name="pk_remove_sched">शेड्यूल हटाया जा रहा है</string>
+
+    <string name="mode_blocked">हमेशा के लिए बंद</string>
+    <string name="mode_counter">काउंटर के साथ खुला</string>
+    <string name="mode_unrestricted">बिना पाबंदी</string>
+    <string name="mode_global">ग्लोबल सेटिंग इस्तेमाल करें</string>
+    <string name="mode_global_fmt">ग्लोबल (%1$s)</string>
+    <string name="help_blocked">रील्स/शॉर्ट्स टैब और शेल्फ़ ढँक दिए जाते हैं, और ऐप के अंदर से खुली रील वापस भेज दी जाती है। शेयर किए गए लिंक से खुली रील चल सकती है, लेकिन सिर्फ़ वही एक।</string>
+    <string name="help_counter">रील्स और शॉर्ट्स सामान्य रूप से चलते हैं, और एक छोटा किरदार आपकी देखी हर नई रील गिनता है।</string>
+    <string name="help_unrestricted">रील्स और शॉर्ट्स को छुआ नहीं जाता।</string>
+
+    <string name="setup_needed">सेटअप ज़रूरी है</string>
+    <string name="setup_needed_body">Your Time को काम करने के लिए एक्सेसिबिलिटी और ओवरले की अनुमति चाहिए।</string>
+    <string name="open_accessibility">एक्सेसिबिलिटी सेटिंग्स खोलें</string>
+    <string name="open_overlay">ओवरले की अनुमति दें</string>
+    <string name="run_guide">सेटअप गाइड चलाएँ</string>
+    <string name="master_title">सुरक्षा</string>
+    <string name="master_on">सभी नियम चालू हैं</string>
+    <string name="master_off">सभी नियम बंद हैं</string>
+    <string name="master_turning_off">बंद हो रहा है… आप रद्द कर सकते हैं</string>
+    <string name="thirty_hint">इसे बंद करने या कोई पाबंदी हटाने पर उल्टी गिनती (सेटिंग्स में तय, डिफ़ॉल्ट 30 सेकंड) चलती है, जिसे आप रद्द कर सकते हैं।</string>
+    <string name="focus_title">फ़ोकस मोड</string>
+    <string name="focus_on">चालू: रील्स पूरी तरह बंद हैं</string>
+    <string name="focus_schedule_on">बंद, पर अभी शेड्यूल रील्स रोक रहा है</string>
+    <string name="focus_off">बंद</string>
+    <string name="override_focus">फ़ोकस मोड चालू है, इसलिए नीचे की हर ऐप पूरी तरह बंद है। किसी ऐप के लिए चुना गया मोड फ़ोकस मोड बंद करने के बाद ही काम करेगा।</string>
+    <string name="override_schedule">अभी एक शेड्यूल चल रहा है, इसलिए शेड्यूल खत्म होने तक नीचे की हर ऐप पूरी तरह बंद है। चुना गया मोड उसके बाद काम करेगा।</string>
+    <string name="turn_off_focus">फ़ोकस मोड बंद करें</string>
+    <string name="right_now_fmt">अभी: %1$s</string>
+    <string name="counter_today_fmt">आज %1$d</string>
+    <string name="today_total">आज का कुल</string>
+    <string name="reels_watched">रील्स देखीं</string>
+    <string name="your_apps">आपके ऐप्स</string>
+    <string name="our_store">हमारा स्टोर</string>
+    <string name="no_apps_yet">अभी कोई ऐप नहीं जोड़ा। YouTube, Instagram या कोई भी इंस्टॉल किया ऐप जोड़ें।</string>
+    <string name="add_app">ऐप जोड़ें</string>
+
+    <string name="apps_hint">यहाँ हर ऐप का मोड तय करें। होम का ग्लोबल रील्स मोड सभी ऐप्स को एक साथ बदल देता है।</string>
+    <string name="restore_modes">ऐप्स के पिछले मोड वापस लाएँ</string>
+    <string name="mode_mixed">मिला-जुला (ऐप्स अलग हैं)</string>
+    <string name="pick_app">ऐप चुनें</string>
+    <string name="reels_mode">रील्स / शॉर्ट्स मोड</string>
+    <string name="keyword_filter">कीवर्ड फ़िल्टर</string>
+    <string name="remove_app_title">%1$s हटाएँ?</string>
+    <string name="remove_app_body">अगर इस ऐप पर कोई पाबंदी है, तो हटाना उल्टी गिनती के बाद होगा (सेटिंग्स में तय)।</string>
+
+    <string name="keywords_hint">जिन आइटम के टाइटल, कैप्शन या क्रिएटर में कीवर्ड हो, उन्हें ढँक दिया जाता है या छोड़ दिया जाता है। मिलान में अक्षर छोटे-बड़े का फ़र्क नहीं पड़ता और टेक्स्ट में कहीं भी ढूँढा जाता है, इसलिए GTA से GTA6 भी मिलेगा।</string>
+    <string name="new_keyword">नया कीवर्ड</string>
+    <string name="kw_short_warning">बहुत छोटे कीवर्ड ज़रूरत से ज़्यादा टेक्स्ट से मेल खा सकते हैं।</string>
+    <string name="kw_short_title">छोटा कीवर्ड</string>
+    <string name="whole_word">सिर्फ़ पूरा शब्द</string>
+    <string name="kw_action">कार्रवाई</string>
+    <string name="kw_action_default">डिफ़ॉल्ट</string>
+    <string name="kw_action_cover">ढँकें</string>
+    <string name="kw_action_swipe">ऑटो-स्वाइप</string>
+    <string name="kw_action_block">ब्लॉक</string>
+    <string name="kw_apps">कहाँ काम करे</string>
+    <string name="kw_apps_all">आपकी सभी ऐप</string>
+    <string name="kw_apps_hint">एक या ज़्यादा ऐप चुनें। कोई न चुनें तो कीवर्ड आपकी जोड़ी हुई हर ऐप में काम करेगा।</string>
+    <string name="kw_apps_none_added">पहले ऐप टैब में ऐप जोड़ें, फिर चुन सकेंगे कि कीवर्ड कहाँ काम करे।</string>
+    <string name="kw_block_hint">ब्लॉक: मेल खाने वाली रील तुरंत ढँक जाती है और आप वापस भेज दिए जाते हैं। फ़ीड में पोस्ट ढँक जाती है।</string>
+    <string name="your_keywords">आपके कीवर्ड</string>
+    <string name="no_keywords">अभी कोई कीवर्ड नहीं। डिफ़ॉल्ट: रील्स में ऑटो-स्वाइप, फ़ीड में ढँकना।</string>
+    <string name="match_log">मिलान लॉग</string>
+    <string name="last_7_days">पिछले 7 दिन</string>
+    <string name="no_matches">अभी तक कुछ भी ब्लॉक नहीं हुआ।</string>
+    <string name="blocked_n">%1$d ब्लॉक</string>
+
+    <string name="period_today">आज</string>
+    <string name="period_week">हफ़्ता</string>
+    <string name="period_month">महीना</string>
+    <string name="all_apps">सभी ऐप्स</string>
+    <string name="this_week">इस हफ़्ते</string>
+    <string name="this_month">इस महीने</string>
+    <string name="day_by_day">दिन-दर-दिन</string>
+    <string name="days_of_month">इस महीने के दिन</string>
+    <string name="per_app">ऐप के हिसाब से</string>
+    <string name="removed_apps">हटाए गए ऐप्स</string>
+
+    <string name="set_general">सामान्य</string>
+    <string name="global_mode">ग्लोबल रील्स मोड</string>
+    <string name="global_mode_hint">इसे बदलने पर नीचे के सभी ऐप्स का मोड बदल जाता है। आप कभी भी वापस बदल सकते हैं।</string>
+    <string name="dark_theme">डार्क थीम</string>
+    <string name="language">भाषा</string>
+    <string name="set_limits">सीमाएँ</string>
+    <string name="session_limit">सेशन की सीमा (रील्स)</string>
+    <string name="session_limit_hint">ऐप बंद करके दोबारा खोलने पर सेशन काउंटर फिर से शून्य से शुरू होता है।</string>
+    <string name="when_limit">सीमा पूरी होने पर</string>
+    <string name="limit_warn">सिर्फ़ चेतावनी</string>
+    <string name="limit_close">ऐप बंद करें</string>
+    <string name="break_after">ऐप दोबारा खुलने से पहले ब्रेक</string>
+    <string name="no_break">कोई ब्रेक नहीं</string>
+    <string name="break_min">%1$d मिनट</string>
+    <string name="daily_reset">दिन का कुल इस समय रीसेट होता है</string>
+    <string name="daily_reset_hint">दिन का कुल काउंटर इस समय फिर से शुरू होता है। डिफ़ॉल्ट आधी रात है।</string>
+    <string name="set_schedule">शेड्यूल</string>
+    <string name="schedule_hint">शेड्यूल (पढ़ाई, नींद…) के दौरान सभी चुने हुए ऐप्स में रील्स पूरी तरह बंद रहती हैं। उसके बाहर सामान्य मोड लागू होता है।</string>
+    <string name="add_schedule">शेड्यूल जोड़ें</string>
+    <string name="schedule_name">नाम (जैसे पढ़ाई)</string>
+    <string name="schedule_unnamed">शेड्यूल</string>
+    <string name="set_character">किरदार</string>
+    <string name="char_default">डिफ़ॉल्ट किरदार</string>
+    <string name="char_custom">आपका किरदार</string>
+    <string name="char_hint">पारदर्शी बैकग्राउंड वाला Lottie (JSON) या एनिमेटेड WebP। अधिकतम 500 KB।</string>
+    <string name="char_upload">किरदार अपलोड करें</string>
+    <string name="char_use_default">डिफ़ॉल्ट इस्तेमाल करें</string>
+    <string name="char_rejected">किरदार इस्तेमाल नहीं हुआ</string>
+    <string name="char_too_big">यह फ़ाइल 500 KB से बड़ी है। कृपया छोटी फ़ाइल चुनें।</string>
+    <string name="char_unsupported">MP4 और GIF समर्थित नहीं हैं। Lottie (JSON) या एनिमेटेड WebP इस्तेमाल करें।</string>
+    <string name="char_not_animated">यह WebP एनिमेटेड नहीं है।</string>
+    <string name="char_invalid">यह फ़ाइल सही Lottie JSON या एनिमेटेड WebP नहीं है।</string>
+    <string name="set_safety">सुरक्षा</string>
+    <string name="safety_body">सुरक्षा बंद करना, पाबंदी या ऐप हटाना, कीवर्ड या शेड्यूल हटाना और फ़ोकस मोड बंद करना, सब उल्टी गिनती (डिफ़ॉल्ट 30 सेकंड, सेटिंग्स में तय) के बाद होते हैं। उल्टी गिनती के दौरान आप रद्द कर सकते हैं।</string>
+    <string name="set_backup">बैकअप और रीस्टोर</string>
+    <string name="backup_hint">कीवर्ड, ऐप्स, सेटिंग्स और आँकड़ों का इतिहास एक फ़ाइल में आपके फ़ोन पर सेव करता है।</string>
+    <string name="backup_export">एक्सपोर्ट</string>
+    <string name="backup_import">इम्पोर्ट</string>
+    <string name="backup_import_warn">इम्पोर्ट करने पर आपके मौजूदा कीवर्ड, ऐप्स, सेटिंग्स और आँकड़े फ़ाइल वाले से बदल जाएँगे।</string>
+    <string name="backup_saved">बैकअप सेव हो गया</string>
+    <string name="backup_failed">बैकअप सेव नहीं हो सका</string>
+    <string name="backup_restored">बैकअप रीस्टोर हो गया</string>
+    <string name="set_help">मदद</string>
+    <string name="guide_hint">चरण-दर-चरण गाइड: अनुमतियाँ सेट करें, फिर हर फ़ीचर सीखें (मोड, ग्लोबल मोड, फ़ोकस मोड, शेड्यूल, कीवर्ड, सीमाएँ)।</string>
+    <string name="set_about">जानकारी</string>
+    <string name="version_fmt">संस्करण %1$s</string>
+    <string name="offline_note">पूरी तरह ऑफ़लाइन। इंटरनेट की अनुमति नहीं, कोई अकाउंट नहीं।</string>
+    <string name="set_developer">डेवलपर</string>
+    <string name="dev_unlocked">डेवलपर मोड खुल गया</string>
+    <string name="dev_mode">डेवलपर मोड</string>
+    <string name="dev_mode_hint">दिखाता है कि ऐप स्क्रीन पर क्या पढ़ रहा है और कौन-सा नियम चला।</string>
+    <string name="dev_reload_rules">नियम दोबारा लोड करें</string>
+    <string name="dev_rules_reloaded">नियम दोबारा लोड हुए</string>
+    <string name="dev_waiting">जो पढ़ा जा रहा है वह देखने के लिए कोई चुना हुआ ऐप खोलें।</string>
+    <string name="dev_hide">डेवलपर मोड छिपाएँ</string>
+
+    <string name="cover_blocked">Your Time ने छिपाया</string>
+    <string name="cover_kw">छिपाया: %1$s</string>
+    <string name="choice_title">यह वीडियो आपके फ़िल्टर से मेल खाता है</string>
+    <string name="choice_back">वापस जाएँ</string>
+    <string name="choice_continue">जारी रखें</string>
+    <string name="banner_limit">सीमा पूरी: %1$d रील्स</string>
+    <string name="banner_limit_close">सीमा पूरी (%1$d)। ऐप बंद किया जा रहा है…</string>
+    <string name="banner_pause">ऑटो-स्वाइप 30 सेकंड के लिए रुका</string>
+    <string name="banner_break">ब्रेक का समय: %1$d मिनट बाकी</string>
+
+    <string name="notif_channel">सुरक्षा की स्थिति</string>
+    <string name="set_payment">पेमेंट ऐप्स</string>
+    <string name="pay_ready">ऑटोमैटिक: Your Time सिर्फ़ तभी चालू होता है जब आपका चुना हुआ कोई ऐप खुला हो। बाकी हर जगह यह बंद रहता है, इसलिए पेमेंट ऐप (super.money, PhonePe...) इसे देख ही नहीं पाते।</string>
+    <string name="pay_need">अभी पूरी तरह ऑटोमैटिक नहीं है। Your Time पेमेंट ऐप के लिए खुद बंद तो होता है, पर वापस हाथ से चालू करना पड़ेगा। ऑटोमैटिक के लिए Usage access दें (नीचे बटन) और कंप्यूटर से एक बार यह चलाएँ:</string>
+    <string name="pay_usage_btn">Usage access खोलें</string>
+    <string name="notif_paused_channel">Your Time रुका हुआ (वापस चालू करें)</string>
+    <string name="notif_paused_title">%1$s के लिए Your Time रुका हुआ है</string>
+    <string name="notif_paused_text">पेमेंट हो गया? यहाँ टैप करके Your Time वापस चालू करें।</string>
+    <string name="notif_keeper_channel">Your Time कीपर</string>
+    <string name="notif_keeper_title">Your Time सिर्फ़ आपके चुने हुए ऐप्स में चालू होता है</string>
+    <string name="notif_off_title">Your Time की सुरक्षा बंद है</string>
+    <string name="notif_off_text">एक्सेसिबिलिटी सर्विस रुक गई है। दोबारा चालू करने के लिए टैप करें।</string>
+    <string name="tile_label">फ़ोकस मोड</string>
+    <string name="tile_on">चालू</string>
+    <string name="tile_off">बंद</string>
+    <string name="tile_stopping">%1$d सेकंड में बंद</string>
+
+    <string name="guide_step_fmt">चरण %1$d / %2$d</string>
+    <string name="status_ok">चालू</string>
+    <string name="status_missing">अभी चालू नहीं</string>
+    <string name="status_accessibility">एक्सेसिबिलिटी सर्विस</string>
+    <string name="status_overlay">ओवरले अनुमति</string>
+    <string name="status_notifications">नोटिफ़िकेशन</string>
+    <string name="status_battery">बैटरी ऑप्टिमाइज़ेशन</string>
+    <string name="open_app_info">ऐप जानकारी खोलें</string>
+    <string name="allow_notifications">नोटिफ़िकेशन की अनुमति दें</string>
+    <string name="open_battery">बैटरी सेटिंग्स खोलें</string>
+    <string name="guide4_brand_title">आपके फ़ोन के लिए सुझाव</string>
+    <string name="brand_xiaomi">Xiaomi / Redmi / POCO: सेटिंग्स > ऐप्स > ऐप्स मैनेज करें > Your Time। ऑटोस्टार्ट चालू करें, बैटरी सेवर को \"कोई पाबंदी नहीं\" पर रखें, और रीसेंट ऐप्स स्क्रीन में ऐप को लॉक करें।</string>
+    <string name="brand_oppo">Oppo / Realme / OnePlus: सेटिंग्स > बैटरी > ऐप बैटरी मैनेजमेंट > Your Time > बैकग्राउंड गतिविधि और ऑटो-लॉन्च की अनुमति दें। रीसेंट ऐप्स में ऐप को लॉक करें।</string>
+    <string name="brand_vivo">Vivo / iQOO: सेटिंग्स > बैटरी > बैकग्राउंड पावर खपत > Your Time > अनुमति दें। Your Time के लिए ऑटोस्टार्ट भी चालू करें और रीसेंट ऐप्स में लॉक करें।</string>
+    <string name="brand_samsung">Samsung: सेटिंग्स > बैटरी > बैकग्राउंड उपयोग सीमाएँ > कभी न सोने वाले ऐप्स > Your Time जोड़ें। ऐप की बैटरी खपत \"बिना पाबंदी\" पर रखें।</string>
+    <string name="brand_huawei">Huawei / Honor: सेटिंग्स > ऐप्स > ऐप लॉन्च > Your Time > \"अपने-आप मैनेज करें\" बंद करें और तीनों स्विच चालू करें।</string>
+    <string name="brand_generic">सेटिंग्स > बैटरी (या ऐप्स) में Your Time ढूँढें और बैकग्राउंड गतिविधि व ऑटोस्टार्ट की अनुमति दें। अगर आपके फ़ोन में विकल्प हो तो रीसेंट ऐप्स में ऐप को लॉक करें।</string>
+    <string name="brand_other_title">दूसरे ब्रांड</string>
+    <string name="brand_all">Xiaomi, Oppo, Realme, OnePlus, Vivo, iQOO, Samsung, Huawei और Honor अक्सर बैकग्राउंड ऐप्स बंद कर देते हैं। अगर सुरक्षा रुक जाए तो अपने ब्रांड के चरण दोबारा दोहराएँ।</string>
+
+    <!-- guide v2 (2026-11-22) -->
+    <string name="chapter_setup">भाग 1 · सेटअप</string>
+    <string name="chapter_learn">भाग 2 · ऐप सीखें</string>
+    <string name="chapter_done">पूरा हुआ</string>
+    <string name="guide_close">गाइड बंद करें</string>
+    <string name="skip_for_now">अभी छोड़ें</string>
+    <string name="demo_blocked">ब्लॉक</string>
+    <string name="demo_counter">काउंटर</string>
+    <string name="demo_open">खुला</string>
+    <string name="demo_schedule_block">इस समय अपने-आप ब्लॉक</string>
+
+    <string-array name="guide_restricted">
+        <item>स्विच धुँधला है? (Android 13 और उसके बाद)</item>
+        <item>नीचे \"ऐप जानकारी खोलें\" पर टैप करें।</item>
+        <item>ऊपर दाएँ कोने के तीन बिंदुओं पर टैप करें।</item>
+        <item>\"प्रतिबंधित सेटिंग्स की अनुमति दें\" चुनें और PIN या फ़िंगरप्रिंट से पुष्टि करें।</item>
+        <item>वापस एक्सेसिबिलिटी सेटिंग्स में जाकर फिर कोशिश करें।</item>
+    </string-array>
+
+    <string name="attn_title">Your Time पर ध्यान दें</string>
+    <string name="attn_grant">खास अनुमति मौजूद नहीं है। Your Time को अनइंस्टॉल करके फिर इंस्टॉल करने पर Android इसे हटा देता है। जब तक यह वापस नहीं मिलती, Your Time पेमेंट ऐप्स में खुद को बंद नहीं रख सकता, इसलिए वे चेतावनी दिखा सकते हैं। ठीक करने के लिए फ़ोन को एक बार कंप्यूटर से जोड़ें और यह कमांड चलाएँ:</string>
+    <string name="attn_copy">कमांड कॉपी करें</string>
+    <string name="attn_copied">कमांड कॉपी हो गई</string>
+    <string name="attn_usage">Usage access बंद है। Your Time को यह देखने के लिए इसकी ज़रूरत है कि कौन-सा ऐप खुला है, ताकि यह सिर्फ़ आपके चुने हुए ऐप्स में चालू हो।</string>
+    <string name="attn_blocked">Android, Your Time की एक्सेसिबिलिटी अनुमति रोक रहा है। ऐसा तब होता है जब Android का Advanced Protection मोड चालू हो: यह सिर्फ़ प्रमाणित एक्सेसिबिलिटी टूल्स को अनुमति देता है। Your Time इसे दरकिनार करने की कोशिश नहीं करेगा। Your Time इस्तेमाल करने के लिए सेटिंग्स (सुरक्षा और प्राइवेसी) में Advanced Protection बंद करें। जब तक यह चालू है, Your Time बंद रहेगा।</string>
+    <string name="attn_aapm_on">Advanced Protection: चालू</string>
+    <string name="attn_security_btn">सुरक्षा सेटिंग्स खोलें</string>
+    <string name="notif_attn_channel">Your Time की समस्याएँ</string>
+    <string name="notif_attn_lost">Your Time की एक ज़रूरी अनुमति हट गई है। ठीक करने का एक कदम देखने के लिए Your Time खोलें।</string>
+    <string name="notif_attn_blocked">Android, Your Time की एक्सेसिबिलिटी अनुमति रोक रहा है। वजह देखने के लिए Your Time खोलें।</string>
+    <string name="pay_list_btn">पेमेंट और बैंक ऐप्स</string>
+    <string name="pay_list_hint">टिक किया हुआ ऐप खुला रहने तक Your Time हमेशा बंद रहता है। पेमेंट और बैंक ऐप्स अपने-आप टिक होते हैं।</string>
+
+    <string-array name="guide_p0">
+        <item>Your Time में आपका स्वागत है</item>
+        <item>Your Time आपके चुने हुए ऐप्स, जैसे Instagram, YouTube या Facebook, में रील्स और शॉर्ट्स को सीमित करता है। इस गाइड के दो भाग हैं और इसमें लगभग 5 मिनट लगते हैं।</item>
+        <item>पूरी तरह ऑफ़लाइन। Your Time सिर्फ़ स्क्रीन पर दिखने वाला टेक्स्ट पढ़ता है (टाइटल, कैप्शन, टैब के नाम)। यह पासवर्ड, मैसेज या अकाउंट का डेटा कभी नहीं पढ़ता।</item>
+        <item>भाग 1, सेटअप: ऐप को काम करने के लिए 4 अनुमतियाँ दें।</item>
+        <item>भाग 2, सीखें: होम स्क्रीन, ऐप जोड़ना, मोड, ग्लोबल मोड, फ़ोकस मोड, शेड्यूल, कीवर्ड, लिमिट और सुरक्षा।</item>
+        <item>पीछे और आगे बटन इस्तेमाल करें, या ऊपर किसी भी पट्टी पर टैप करके सीधे उस चरण पर जाएँ।</item>
+        <item>यह गाइड कभी भी दोबारा खुल सकती है: सेटिंग्स > मदद > सेटअप गाइड चलाएँ।</item>
+    </string-array>
+
+    <string-array name="guide_p1">
+        <item>एक्सेसिबिलिटी चालू करें</item>
+        <item>यह मुख्य अनुमति है। इससे Your Time देख पाता है कि आपके चुने हुए ऐप्स में कौन-सी स्क्रीन खुली है। सेटिंग्स > पेमेंट ऐप्स की दो अतिरिक्त अनुमतियों के साथ Your Time सिर्फ़ तभी खुद चालू होता है जब चुना हुआ ऐप खुला हो, बाकी हर जगह बंद रहता है, इसलिए पेमेंट ऐप्स इसे देख ही नहीं पाते।</item>
+        <item>अगर Your Time खुद को अपने-आप चालू और बंद करता है, तो चुने हुए ऐप्स के बाहर एक्सेसिबिलिटी सेटिंग्स में इसका स्विच बंद दिखेगा। यह सामान्य है। दोबारा इंस्टॉल करने पर खास अनुमति हट जाती है: तब होम पर दिखेगा कि क्या करना है।</item>
+        <item>ऊपर \"एक्सेसिबिलिटी सेटिंग्स खोलें\" पर टैप करें।</item>
+        <item>Your Time ढूँढें। यह \"इंस्टॉल किए ऐप्स\" या \"डाउनलोड किए ऐप्स\" में मिलेगा (नाम फ़ोन के हिसाब से बदलता है)।</item>
+        <item>Your Time को चालू करें और चेतावनी पर \"अनुमति दें\" या OK टैप करें।</item>
+        <item>वापस इस ऐप में आने तक पीछे का बटन दबाएँ। ऊपर की स्थिति हरे टिक में बदल जाएगी।</item>
+    </string-array>
+
+    <string-array name="guide_p2">
+        <item>ओवरले की अनुमति दें</item>
+        <item>ओवरले से Your Time रील पर पर्दा लगा सकता है और दूसरे ऐप्स के ऊपर काउंटर पॉपअप दिखा सकता है।</item>
+        <item>इस अनुमति के बिना रील्स पर पर्दा या ब्लॉक नहीं हो सकता।</item>
+        <item>ऊपर \"ओवरले की अनुमति दें\" पर टैप करें।</item>
+        <item>सूची में Your Time ढूँढें।</item>
+        <item>\"दूसरे ऐप्स के ऊपर दिखाने की अनुमति\" चालू करें।</item>
+        <item>वापस आने के लिए पीछे का बटन दबाएँ।</item>
+    </string-array>
+
+    <string-array name="guide_p3">
+        <item>नोटिफ़िकेशन की अनुमति दें</item>
+        <item>अगर किसी भी वजह से सुरक्षा रुक जाए, तो Your Time नोटिफ़िकेशन से बता देता है।</item>
+        <item>Android 12 और पुराने फ़ोन में यह पहले से मिली होती है, इसलिए आगे बढ़ सकते हैं।</item>
+        <item>ऊपर \"नोटिफ़िकेशन की अनुमति दें\" पर टैप करें।</item>
+        <item>सिस्टम पॉपअप में \"अनुमति दें\" चुनें।</item>
+    </string-array>
+
+    <string-array name="guide_p4">
+        <item>बैकग्राउंड में चलता रखें</item>
+        <item>फ़ोन बैटरी बचाने के लिए बैकग्राउंड ऐप्स बंद कर देते हैं। Your Time को चलते रहने की अनुमति चाहिए।</item>
+        <item>Vivo, Xiaomi, Oppo, Samsung और Huawei सबसे ज़्यादा ऐप्स बंद करते हैं। अगर बाद में सुरक्षा रुक जाए तो यह चरण दोहराएँ।</item>
+        <item>ऊपर \"बैटरी सेटिंग्स खोलें\" पर टैप करें।</item>
+        <item>Your Time ढूँढें।</item>
+        <item>\"बिना पाबंदी\", \"ऑप्टिमाइज़ न करें\" या \"अनुमति दें\" चुनें (शब्द फ़ोन के हिसाब से अलग होता है)।</item>
+        <item>नीचे अपने फ़ोन ब्रांड का सुझाव मानें। अगर फ़ोन में विकल्प हो तो रीसेंट ऐप्स में ऐप को लॉक भी करें।</item>
+    </string-array>
+
+    <string-array name="guide_p5">
+        <item>होम स्क्रीन का दौरा</item>
+        <item>होम आपका कंट्रोल रूम है। ऊपर से नीचे:</item>
+        <item>अगर कोई अनुमति कम है तो सबसे ऊपर \"सेटअप ज़रूरी है\" कार्ड दिखता है। उसके बटनों से ठीक करें।</item>
+        <item>\"हमारा स्टोर\" बटन (ऊपर दाएँ): हमारा स्टोर ब्राउज़र में खोलता है।</item>
+        <item>सुरक्षा: मुख्य स्विच। चालू हो तो हर नियम काम करता है। इसे बंद करने पर काउंटडाउन चलता है, ताकि आप कमज़ोर पल में इसे बंद न कर सकें।</item>
+        <item>फ़ोकस मोड: एक स्विच से हर ऐप में रील्स ब्लॉक (चरण 10 देखें)।</item>
+        <item>ग्लोबल रील्स मोड: सारे ऐप्स का एक ही मोड एक साथ सेट करता है (चरण 9 देखें)।</item>
+        <item>आज का कुल: आज आपने कितनी रील्स देखीं, हर ऐप की गिनती के साथ।</item>
+        <item>आपके ऐप्स: जोड़े गए हर ऐप का मोड। बदलने के लिए किसी पर टैप करें।</item>
+    </string-array>
+
+    <string-array name="guide_p6">
+        <item>अपने ऐप्स जोड़ें</item>
+        <item>Your Time सिर्फ़ उन्हीं ऐप्स में काम करता है जो आप जोड़ते हैं। जिन ऐप्स में आप रील्स या शॉर्ट्स स्क्रोल करते हैं, सब जोड़ें।</item>
+        <item>जिन ऐप्स के लिए ख़ास नियम नहीं हैं, उनमें भी यह काम करता है: Your Time फ़ुल-स्क्रीन स्वाइप-अप वीडियो खुद पहचान लेता है।</item>
+        <item>नीचे की पट्टी में \"ऐप्स\" टैब खोलें।</item>
+        <item>\"ऐप जोड़ें\" (ऊपर दाएँ) पर टैप करें।</item>
+        <item>खोजें या स्क्रोल करें और किसी ऐप पर टैप करें। YouTube और Instagram सबसे ऊपर दिखते हैं, कोई भी इंस्टॉल ऐप चलेगा।</item>
+        <item>ऐप एक कार्ड के रूप में दिखेगा। कार्ड के ड्रॉपडाउन से उसका रील्स / शॉर्ट्स मोड चुनें।</item>
+        <item>कूड़ेदान आइकन ऐप हटाता है। हटाने के लिए काउंटडाउन का इंतज़ार करना पड़ता है।</item>
+    </string-array>
+
+    <string-array name="guide_p7">
+        <item>तीन मोड</item>
+        <item>हर ऐप का एक मोड होता है। इसे ऐप्स टैब में ऐप के कार्ड पर चुनें।</item>
+        <item>कुछ दिन \"काउंटर\" से शुरू करें ताकि अपनी असली आदत दिखे, फिर \"ब्लॉक\" पर जाएँ।</item>
+        <item>हमेशा के लिए बंद: रील्स / शॉर्ट्स टैब पर पर्दा लग जाता है और ऐप के अंदर खुली रील्स वापस भेज दी जाती हैं। शेयर किए लिंक से खुली रील चल सकती है, लेकिन सिर्फ़ वही एक।</item>
+        <item>काउंटर के साथ खुला: रील्स सामान्य चलती हैं और एक छोटा किरदार हर नई रील गिनता है। लिमिट पर चेतावनी मिलती है या ऐप बंद हो जाता है।</item>
+        <item>बिना पाबंदी: कुछ भी नहीं छेड़ा जाता। रील्स चुपचाप गिनी जाती हैं, ताकि आज का कुल सही रहे।</item>
+    </string-array>
+
+    <string-array name="guide_p8">
+        <item>ग्लोबल रील्स मोड</item>
+        <item>एक शॉर्टकट जो ऐप्स को एक-एक करके बदलने की जगह, एक टैप में सारे ऐप्स का मोड सेट कर देता है।</item>
+        <item>मोड को सख़्त करना तुरंत होता है। ढीला करने (जैसे ब्लॉक से बिना पाबंदी) पर काउंटडाउन का इंतज़ार करना पड़ता है।</item>
+        <item>होम पर \"ग्लोबल रील्स मोड\" कार्ड ढूँढें।</item>
+        <item>बटन पर टैप करके मोड चुनें। आपके सारे ऐप्स एक साथ बदल जाते हैं।</item>
+        <item>अगर ऐप्स के मोड अलग-अलग हैं तो यह \"मिला-जुला\" दिखाता है।</item>
+        <item>गलती से बदल गया? \"ऐप्स के पिछले मोड वापस लाएँ\" पर टैप करें।</item>
+        <item>किसी एक ऐप का मोड अलग चाहिए? ऐप्स टैब में उसी ऐप के कार्ड पर अलग से सेट करें।</item>
+    </string-array>
+
+    <string-array name="guide_p9">
+        <item>फ़ोकस मोड</item>
+        <item>पढ़ाई, काम या नींद के लिए आपका इमरजेंसी ब्रेक। एक स्विच हर ऐप में रील्स ब्लॉक कर देता है।</item>
+        <item>आपके अपने मोड खोते नहीं हैं। फ़ोकस मोड बंद होते ही वे फिर काम करते हैं।</item>
+        <item>होम पर फ़ोकस मोड चालू करें।</item>
+        <item>आपके जोड़े हर ऐप पूरी तरह ब्लॉक हो जाते हैं, चाहे उनका अपना मोड कुछ भी हो।</item>
+        <item>होम और ऐप्स टैब पर लाल नोट दिखता है ताकि पता रहे कि ऐप मोड क्यों बदले हुए हैं।</item>
+        <item>बंद करने के लिए स्विच बंद करें और काउंटडाउन का इंतज़ार करें। काउंटडाउन में आप रद्द कर सकते हैं।</item>
+        <item>और तेज़: क्विक सेटिंग्स पैनल नीचे खींचें, \"एडिट\" पर टैप करें और फ़ोकस मोड टाइल को अंदर खींचें। अब यह कहीं से भी एक टैप में चालू होगा।</item>
+    </string-array>
+
+    <string-array name="guide_p10">
+        <item>शेड्यूल</item>
+        <item>शेड्यूल आपके चुने समय पर, जैसे पढ़ाई के घंटे या सोने का समय, अपने-आप फ़ोकस जैसा ब्लॉक चालू कर देता है।</item>
+        <item>शेड्यूल चालू रहते हर ऐप पूरी तरह ब्लॉक रहता है और होम पर यह दिखता है। खत्म होने के बाद आपके सामान्य मोड लौट आते हैं।</item>
+        <item>सेटिंग्स > शेड्यूल में जाकर \"शेड्यूल जोड़ें\" पर टैप करें।</item>
+        <item>नाम लिखें, जैसे पढ़ाई या नींद।</item>
+        <item>जिन दिनों दोहराना है, उन पर टैप करें।</item>
+        <item>शुरू और खत्म होने का समय चुनें। रात भी चलेगी: 22:00 से 07:00 आधी रात पार करता है।</item>
+        <item>\"सेव\" दबाएँ। शेड्यूल का स्विच बिना हटाए उसे रोक देता है।</item>
+    </string-array>
+
+    <string-array name="guide_p11">
+        <item>कीवर्ड</item>
+        <item>जो चीज़ें आप नहीं देखना चाहते, जैसे कोई गेम, विषय या क्रिएटर, उन पर बनी पोस्ट और रील्स छिपाएँ या छोड़ें।</item>
+        <item>बहुत छोटे कीवर्ड (एक या दो अक्षर) बहुत ज़्यादा टेक्स्ट से मेल खाते हैं। ऐप आपको चेतावनी देता है।</item>
+        <item>कीवर्ड्स टैब खोलें और एक शब्द लिखें, जैसे gta।</item>
+        <item>मिलान में बड़े-छोटे अक्षर नहीं देखे जाते और शब्द के अंदर भी खोजा जाता है, इसलिए gta से GTA6 भी मिलता है। सटीक मिलान के लिए \"सिर्फ़ पूरा शब्द\" चालू करें।</item>
+        <item>कहाँ काम करे: कुछ ऐप्स चुनें, या खाली छोड़ें तो यह आपके जोड़े हर ऐप में चलेगा।</item>
+        <item>एक्शन: डिफ़ॉल्ट (रील्स में स्वाइप, फ़ीड में कवर), ढँकें, ऑटो-स्वाइप, या ब्लॉक (तुरंत कवर करके वापस भेजना)।</item>
+        <item>ऐप्स टैब में जिस ऐप में फ़िल्टर चाहिए, उसमें \"कीवर्ड फ़िल्टर\" चालू रखें।</item>
+        <item>क्या पकड़ा गया, यह \"मिलान लॉग\" में देखें।</item>
+    </string-array>
+
+    <string-array name="guide_p12">
+        <item>लिमिट</item>
+        <item>ये सेटिंग्स \"काउंटर के साथ खुला\" मोड को कंट्रोल करती हैं। इन्हें सेटिंग्स > सीमाएँ में पाएँ।</item>
+        <item>ऐप बंद करके दोबारा खोलने पर सेशन काउंटर फिर शून्य से शुरू होता है।</item>
+        <item>सेशन लिमिट: एक सेशन में आप खुद को कितनी रील्स की छूट देते हैं।</item>
+        <item>सीमा पूरी होने पर: सिर्फ़ चेतावनी, या ऐप बंद करें।</item>
+        <item>\"ऐप बंद करें\" चुनने पर ब्रेक चुनें (कोई नहीं, 5 या 10 मिनट), जिसके बाद ही ऐप दोबारा खुल सकता है।</item>
+        <item>दैनिक कुल कब रीसेट हो: वह समय जब आज की गिनती फिर शुरू होती है। डिफ़ॉल्ट आधी रात है।</item>
+    </string-array>
+
+    <string-array name="guide_p13">
+        <item>सुरक्षा काउंटडाउन</item>
+        <item>Your Time ऐसा बना है कि आप कमज़ोर पल में अपने ही नियम न तोड़ सकें।</item>
+        <item>इंतज़ार का समय सेटिंग्स > सीमाएँ > उल्टी गिनती में बदलें। डिफ़ॉल्ट 30 सेकंड, कम से कम 5।</item>
+        <item>जो भी सुरक्षा ढीली करता है उसे काउंटडाउन का इंतज़ार करना पड़ता है: सुरक्षा या फ़ोकस मोड बंद करना, मोड ढीला करना, ऐप, कीवर्ड या शेड्यूल हटाना।</item>
+        <item>बैनर बचे हुए सेकंड दिखाता है। सुरक्षा चालू रखने के लिए \"रद्द करें\" दबाएँ।</item>
+        <item>चीज़ों को सख़्त करना हमेशा तुरंत होता है।</item>
+    </string-array>
+
+    <string-array name="guide_p14">
+        <item>और औज़ार</item>
+        <item>कुछ और काम की बातें।</item>
+        <item>ऐप दोबारा इंस्टॉल करने या फ़ोन बदलने से पहले बैकअप ज़रूर बनाएँ।</item>
+        <item>आँकड़े टैब: दिन, हफ़्ते या महीने के हिसाब से और हर ऐप की रील्स।</item>
+        <item>सेटिंग्स > सामान्य: डार्क थीम और भाषा।</item>
+        <item>सेटिंग्स > किरदार: अपना एनिमेटेड किरदार अपलोड करें (Lottie JSON या एनिमेटेड WebP, अधिकतम 500 KB)।</item>
+        <item>सेटिंग्स > बैकअप और रीस्टोर: \"एक्सपोर्ट\" आपके ऐप्स, कीवर्ड, सेटिंग्स और आँकड़े एक फ़ाइल में सेव करता है। \"इम्पोर्ट\" उन्हें वापस लाता है।</item>
+    </string-array>
+
+    <string-array name="guide_p15">
+        <item>आप तैयार हैं</item>
+        <item>अनुमतियों की आखिरी जाँच:</item>
+        <item>Your Time हर शुरुआत, रीस्टार्ट और अपडेट पर खुद की जाँच करता है। अगर कुछ कमी हो, तो होम पर \"Your Time पर ध्यान दें\" कार्ड दिखता है, जिसमें उसे ठीक करने का एक कदम होता है।</item>
+        <item>ऐप्स टैब खोलें और अपना पहला ऐप जोड़ें।</item>
+        <item>उसका मोड चुनें। \"काउंटर\" अच्छी शुरुआत है।</item>
+        <item>वह ऐप खोलकर छोटे सेशन से टेस्ट करें। पहले डेमो अकाउंट इस्तेमाल करें, क्योंकि ऑटोमैटिक स्वाइप प्लेटफ़ॉर्म को बॉट जैसा व्यवहार लग सकता है।</item>
+        <item>रीस्टार्ट या अपडेट के बाद होम देखें। अगर \"सेटअप ज़रूरी है\" या \"Your Time पर ध्यान दें\" दिखे, तो वहाँ दिखाया गया कदम अपनाएँ।</item>
+    </string-array>
+</resources>

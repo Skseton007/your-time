@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Your Time</string>
+    <string name="service_description">Your Time reads only the text visible on screen (titles, captions, creator names, tab labels) inside the apps you choose, to control reels and shorts. It never reads passwords or account data, and it works fully offline.</string>
+
+    <!-- tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_keywords">Keywords</string>
+    <string name="tab_stats">Stats</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="add">Add</string>
+    <string name="add_anyway">Add anyway</string>
+    <string name="remove">Remove</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="start">Start</string>
+    <string name="finish">Finish</string>
+    <string name="search">Search</string>
+    <string name="added">Added</string>
+    <string name="continue_label">Continue</string>
+    <string name="pending_fmt">%1$s in %2$d s</string>
+
+    <!-- 30-second rule labels -->
+    <string name="pk_master">Turning protection off</string>
+    <string name="pk_focus">Turning focus mode off</string>
+    <string name="pk_remove_app">Removing app</string>
+    <string name="pk_relax_mode">Relaxing mode</string>
+    <string name="pk_global">Changing Global reels mode</string>
+    <string name="pk_restore">Restoring previous app modes</string>
+    <string name="countdown_label">Countdown before a change takes effect (seconds)</string>
+    <string name="countdown_hint">Default 30. Minimum 5. Applies to turning protection off, relaxing a mode, removing apps, keywords and schedules.</string>
+    <string name="pk_filter_off">Turning keyword filter off</string>
+    <string name="pk_remove_kw">Removing keyword</string>
+    <string name="pk_sched_off">Turning schedule off</string>
+    <string name="pk_remove_sched">Removing schedule</string>
+
+    <!-- modes -->
+    <string name="mode_blocked">Blocked permanently</string>
+    <string name="mode_counter">Open with counter</string>
+    <string name="mode_unrestricted">Unrestricted</string>
+    <string name="mode_global">Use global setting</string>
+    <string name="mode_global_fmt">Global (%1$s)</string>
+    <string name="help_blocked">The Reels/Shorts tab and shelves are covered, and reels opened from inside the app are sent back. A reel opened from a shared link may play, but only that one.</string>
+    <string name="help_counter">Reels and shorts work normally while a small character counts every new reel you watch.</string>
+    <string name="help_unrestricted">Reels and shorts are not touched.</string>
+
+    <!-- home -->
+    <string name="setup_needed">Setup needed</string>
+    <string name="setup_needed_body">Your Time needs the Accessibility permission and the overlay permission to work.</string>
+    <string name="open_accessibility">Open Accessibility settings</string>
+    <string name="open_overlay">Allow overlay</string>
+    <string name="run_guide">Run the setup guide</string>
+    <string name="master_title">Protection</string>
+    <string name="master_on">All rules are on</string>
+    <string name="master_off">All rules are off</string>
+    <string name="master_turning_off">Turning off… you can cancel</string>
+    <string name="thirty_hint">Turning this off, or removing a restriction, takes effect after a countdown (set in Settings, 30 seconds by default) that you can cancel.</string>
+    <string name="focus_title">Focus mode</string>
+    <string name="focus_on">On: reels are fully blocked</string>
+    <string name="focus_schedule_on">Off, but a schedule is blocking reels now</string>
+    <string name="focus_off">Off</string>
+    <string name="override_focus">Focus mode is ON, so every app below is fully blocked. The mode you pick for an app only works after Focus mode is turned off.</string>
+    <string name="override_schedule">A schedule is active right now, so every app below is fully blocked until the schedule ends. The mode you pick for an app works after that.</string>
+    <string name="turn_off_focus">Turn off Focus mode</string>
+    <string name="right_now_fmt">Right now: %1$s</string>
+    <string name="counter_today_fmt">today %1$d</string>
+    <string name="today_total">Today\'s total</string>
+    <string name="reels_watched">reels watched</string>
+    <string name="your_apps">Your apps</string>
+    <string name="our_store">Our Store</string>
+    <string name="no_apps_yet">No apps added yet. Add YouTube, Instagram or any installed app.</string>
+    <string name="add_app">Add app</string>
+
+    <!-- apps -->
+    <string name="apps_hint">Set a mode for each app here. The Global reels mode on Home changes all apps at once.</string>
+    <string name="restore_modes">Restore previous app modes</string>
+    <string name="mode_mixed">Mixed (apps differ)</string>
+    <string name="pick_app">Choose an app</string>
+    <string name="reels_mode">Reels / Shorts mode</string>
+    <string name="keyword_filter">Keyword filter</string>
+    <string name="remove_app_title">Remove %1$s?</string>
+    <string name="remove_app_body">If this app has a restriction, removal happens after the countdown (set in Settings).</string>
+
+    <!-- keywords -->
+    <string name="keywords_hint">Items whose title, caption or creator contains a keyword are covered or skipped. Matching ignores upper/lower case and looks anywhere in the text, so GTA also matches GTA6.</string>
+    <string name="new_keyword">New keyword</string>
+    <string name="kw_short_warning">Very short keywords can match far too much text.</string>
+    <string name="kw_short_title">Short keyword</string>
+    <string name="whole_word">Whole word only</string>
+    <string name="kw_action">Action</string>
+    <string name="kw_action_default">Default</string>
+    <string name="kw_action_cover">Cover</string>
+    <string name="kw_action_swipe">Auto-swipe</string>
+    <string name="kw_action_block">Block</string>
+    <string name="kw_apps">Works in</string>
+    <string name="kw_apps_all">All your apps</string>
+    <string name="kw_apps_hint">Pick one or more apps. With none picked, the keyword works in every app you added.</string>
+    <string name="kw_apps_none_added">Add apps in the Apps tab first, then you can pick where this keyword works.</string>
+    <string name="kw_block_hint">Block: a matching reel is covered at once and you are sent back. In feeds the post is covered.</string>
+    <string name="your_keywords">Your keywords</string>
+    <string name="no_keywords">No keywords yet. Default action: auto-swipe inside reels, cover in feeds.</string>
+    <string name="match_log">Match log</string>
+    <string name="last_7_days">Last 7 days</string>
+    <string name="no_matches">Nothing has been blocked yet.</string>
+    <string name="blocked_n">%1$d blocked</string>
+
+    <!-- stats -->
+    <string name="period_today">Today</string>
+    <string name="period_week">Week</string>
+    <string name="period_month">Month</string>
+    <string name="all_apps">All apps</string>
+    <string name="this_week">This week</string>
+    <string name="this_month">This month</string>
+    <string name="day_by_day">Day by day</string>
+    <string name="days_of_month">Days of this month</string>
+    <string name="per_app">Per app</string>
+    <string name="removed_apps">Removed apps</string>
+
+    <!-- settings -->
+    <string name="set_general">General</string>
+    <string name="global_mode">Global reels mode</string>
+    <string name="global_mode_hint">Changing this sets the mode of every app below. You can change it back any time.</string>
+    <string name="dark_theme">Dark theme</string>
+    <string name="language">Language</string>
+    <string name="set_limits">Limits</string>
+    <string name="session_limit">Session limit (reels)</string>
+    <string name="session_limit_hint">The session counter starts again from zero when you close the app and open it again.</string>
+    <string name="when_limit">When the limit is reached</string>
+    <string name="limit_warn">Warning only</string>
+    <string name="limit_close">Close the app</string>
+    <string name="break_after">Break before the app can be opened again</string>
+    <string name="no_break">No break</string>
+    <string name="break_min">%1$d min</string>
+    <string name="daily_reset">Daily total resets at</string>
+    <string name="daily_reset_hint">The day\'s total counter starts again at this time. Default is midnight.</string>
+    <string name="set_schedule">Schedule</string>
+    <string name="schedule_hint">During a schedule (study, sleep…) reels are fully blocked in every selected app. Outside it the normal mode applies.</string>
+    <string name="add_schedule">Add schedule</string>
+    <string name="schedule_name">Name (for example Study)</string>
+    <string name="schedule_unnamed">Schedule</string>
+    <string name="set_character">Character</string>
+    <string name="char_default">Default character</string>
+    <string name="char_custom">Your character</string>
+    <string name="char_hint">Lottie (JSON) with a transparent background, or animated WebP. Max 500 KB.</string>
+    <string name="char_upload">Upload character</string>
+    <string name="char_use_default">Use default</string>
+    <string name="char_rejected">Character not used</string>
+    <string name="char_too_big">This file is bigger than 500 KB. Please choose a smaller one.</string>
+    <string name="char_unsupported">MP4 and GIF are not supported. Use Lottie (JSON) or animated WebP.</string>
+    <string name="char_not_animated">This WebP is not animated.</string>
+    <string name="char_invalid">This file is not a valid Lottie JSON or animated WebP.</string>
+    <string name="set_safety">Safety</string>
+    <string name="safety_body">Turning protection off, removing a restriction or app, removing a keyword or schedule, and turning off focus mode all wait for the countdown (30 seconds by default, set in Settings). You can cancel during the countdown.</string>
+    <string name="set_backup">Backup and restore</string>
+    <string name="backup_hint">Saves keywords, apps, settings and stats history in one file on your phone.</string>
+    <string name="backup_export">Export</string>
+    <string name="backup_import">Import</string>
+    <string name="backup_import_warn">Importing replaces your current keywords, apps, settings and stats with the ones in the file.</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_failed">Could not save the backup</string>
+    <string name="backup_restored">Backup restored</string>
+    <string name="set_help">Help</string>
+    <string name="guide_hint">A step-by-step guide: set up the permissions, then learn every feature (modes, Global mode, Focus mode, schedules, keywords, limits).</string>
+    <string name="set_about">About</string>
+    <string name="version_fmt">Version %1$s</string>
+    <string name="offline_note">Fully offline. No internet permission, no accounts.</string>
+    <string name="set_developer">Developer</string>
+    <string name="dev_unlocked">Developer mode unlocked</string>
+    <string name="dev_mode">Developer mode</string>
+    <string name="dev_mode_hint">Shows what the app reads on screen and which rule fired.</string>
+    <string name="dev_reload_rules">Reload rules</string>
+    <string name="dev_rules_reloaded">Rules reloaded</string>
+    <string name="dev_waiting">Open a selected app to see what is read.</string>
+    <string name="dev_hide">Hide developer mode</string>
+
+    <!-- overlays -->
+    <string name="cover_blocked">Hidden by Your Time</string>
+    <string name="cover_kw">Hidden: %1$s</string>
+    <string name="choice_title">This video matches your filter</string>
+    <string name="choice_back">Go back</string>
+    <string name="choice_continue">Continue</string>
+    <string name="banner_limit">Limit reached: %1$d reels</string>
+    <string name="banner_limit_close">Limit reached (%1$d). Closing the app…</string>
+    <string name="banner_pause">Auto-swipe paused for 30 seconds</string>
+    <string name="banner_break">Break time: %1$d min left</string>
+
+    <!-- notification + tile -->
+    <string name="notif_channel">Protection status</string>
+    <string name="set_payment">Payment apps</string>
+    <string name="pay_ready">Automatic: Your Time is switched on only while one of your chosen apps is open. Everywhere else it is off, so payment apps (super.money, PhonePe...) never see it.</string>
+    <string name="pay_need">Not fully automatic yet. Your Time still switches itself off for payment apps, but you must turn it back on by hand. For automatic mode allow Usage access (button below) and run this once from a computer:</string>
+    <string name="pay_usage_btn">Open Usage access</string>
+    <string name="notif_paused_channel">Your Time paused (turn back on)</string>
+    <string name="notif_paused_title">Your Time is paused for %1$s</string>
+    <string name="notif_paused_text">Done paying? Tap here and switch Your Time back on.</string>
+    <string name="notif_keeper_channel">Your Time keeper</string>
+    <string name="notif_keeper_title">Your Time switches on only in your chosen apps</string>
+    <string name="notif_off_title">Your Time protection is off</string>
+    <string name="notif_off_text">The accessibility service has stopped. Tap to turn it back on.</string>
+    <string name="tile_label">Focus mode</string>
+    <string name="tile_on">On</string>
+    <string name="tile_off">Off</string>
+    <string name="tile_stopping">Stopping in %1$d s</string>
+
+    <!-- guide -->
+    <string name="guide_step_fmt">Step %1$d of %2$d</string>
+    <string name="status_ok">enabled</string>
+    <string name="status_missing">not enabled yet</string>
+    <string name="status_accessibility">Accessibility service</string>
+    <string name="status_overlay">Overlay permission</string>
+    <string name="status_notifications">Notifications</string>
+    <string name="status_battery">Battery optimization</string>
+    <string name="open_app_info">Open App info</string>
+    <string name="allow_notifications">Allow notifications</string>
+    <string name="open_battery">Open battery settings</string>
+    <string name="guide4_brand_title">Tip for your phone</string>
+    <string name="brand_xiaomi">Xiaomi / Redmi / POCO: Settings > Apps > Manage apps > Your Time. Turn on Autostart, set Battery saver to No restrictions, and lock the app in the Recent apps screen.</string>
+    <string name="brand_oppo">Oppo / Realme / OnePlus: Settings > Battery > App battery management > Your Time > Allow background activity and Allow auto-launch. Lock the app in Recent apps.</string>
+    <string name="brand_vivo">Vivo / iQOO: Settings > Battery > Background power consumption > Your Time > Allow. Also enable Autostart for Your Time and lock it in Recent apps.</string>
+    <string name="brand_samsung">Samsung: Settings > Battery > Background usage limits > Never sleeping apps > add Your Time. Also set the app battery usage to Unrestricted.</string>
+    <string name="brand_huawei">Huawei / Honor: Settings > Apps > App launch > Your Time > turn off Manage automatically and enable all three switches.</string>
+    <string name="brand_generic">Look in Settings > Battery (or Apps) for Your Time and allow background activity and autostart. Lock the app in the Recent apps screen if your phone has that option.</string>
+    <string name="brand_other_title">Other brands</string>
+    <string name="brand_all">Xiaomi, Oppo, Realme, OnePlus, Vivo, iQOO, Samsung, Huawei and Honor often stop background apps. If protection stops, repeat the steps for your brand.</string>
+
+    <!-- guide v2 (2026-11-22): see GuideScreen.kt. Each guide_pN array = title, intro, tip, then numbered steps. -->
+    <string name="chapter_setup">Part 1 · Setup</string>
+    <string name="chapter_learn">Part 2 · Learn the app</string>
+    <string name="chapter_done">All done</string>
+    <string name="guide_close">Close guide</string>
+    <string name="skip_for_now">Skip for now</string>
+    <string name="demo_blocked">Blocked</string>
+    <string name="demo_counter">Counter</string>
+    <string name="demo_open">Open</string>
+    <string name="demo_schedule_block">Blocked automatically in this time</string>
+
+    <string-array name="guide_restricted">
+        <item>Switch greyed out? (Android 13 and newer)</item>
+        <item>Tap Open App info below.</item>
+        <item>Tap the three dots in the top right corner.</item>
+        <item>Choose Allow restricted settings and confirm with your PIN or fingerprint.</item>
+        <item>Go back to Accessibility settings and try again.</item>
+    </string-array>
+
+    <string name="attn_title">Your Time needs attention</string>
+    <string name="attn_grant">The special permission is missing. Android removes it when Your Time is uninstalled and installed again. Until it is back, Your Time cannot keep itself off in payment apps, so they may warn you. To fix it, connect the phone to a computer once and run this command:</string>
+    <string name="attn_copy">Copy command</string>
+    <string name="attn_copied">Command copied</string>
+    <string name="attn_usage">Usage access is off. Your Time needs it to see which app is open, so that it switches on only in your chosen apps.</string>
+    <string name="attn_blocked">Android is blocking Your Time\'s accessibility access. This happens when Android\'s Advanced Protection mode is on: it allows only verified accessibility tools. Your Time will not try to get around this. To use Your Time, turn Advanced Protection off in Settings (Security and privacy). While it is on, Your Time stays off.</string>
+    <string name="attn_aapm_on">Advanced Protection: on</string>
+    <string name="attn_security_btn">Open security settings</string>
+    <string name="notif_attn_channel">Your Time problems</string>
+    <string name="notif_attn_lost">A permission Your Time needs was lost. Open Your Time to see the one step that fixes it.</string>
+    <string name="notif_attn_blocked">Android is blocking Your Time\'s accessibility access. Open Your Time to see why.</string>
+    <string name="pay_list_btn">Payment and bank apps</string>
+    <string name="pay_list_hint">Your Time always stays off while a ticked app is open. Payment and bank apps are ticked automatically.</string>
+
+    <string-array name="guide_p0">
+        <item>Welcome to Your Time</item>
+        <item>Your Time limits reels and shorts in the apps you choose, such as Instagram, YouTube or Facebook. This guide has two parts and takes about 5 minutes.</item>
+        <item>Fully offline. Your Time only reads text visible on screen (titles, captions, tab names). It never reads passwords, messages or account data.</item>
+        <item>Part 1, Setup: give the app 4 permissions so it can work.</item>
+        <item>Part 2, Learn: the Home screen, adding apps, modes, Global mode, Focus mode, schedules, keywords, limits and safety.</item>
+        <item>Use Back and Next, or tap any bar at the top to jump to a step.</item>
+        <item>You can open this guide again any time: Settings > Help > Run the setup guide.</item>
+    </string-array>
+
+    <string-array name="guide_p1">
+        <item>Turn on Accessibility</item>
+        <item>This is the main permission. It lets Your Time see which screen is open in the apps you choose. With the two extra permissions in Settings > Payment apps, Your Time switches itself on only while a chosen app is open and is off everywhere else, so payment apps never see it.</item>
+        <item>If Your Time switches itself on and off automatically, the switch in Accessibility settings will look off outside your chosen apps. That is normal. A reinstall removes the special permission: Home then shows what to do.</item>
+        <item>Tap Open Accessibility settings above.</item>
+        <item>Find Your Time. It is under Installed apps or Downloaded apps (the name differs per phone).</item>
+        <item>Switch Your Time ON and tap Allow or OK on the warning.</item>
+        <item>Press Back until you return here. The status above turns to a green tick.</item>
+    </string-array>
+
+    <string-array name="guide_p2">
+        <item>Allow the overlay</item>
+        <item>The overlay lets Your Time draw a cover over a reel and show the counter pop-up on top of other apps.</item>
+        <item>Without this permission reels cannot be covered or blocked.</item>
+        <item>Tap Allow overlay above.</item>
+        <item>Find Your Time in the list.</item>
+        <item>Switch on Allow display over other apps.</item>
+        <item>Press Back to return here.</item>
+    </string-array>
+
+    <string-array name="guide_p3">
+        <item>Allow notifications</item>
+        <item>If protection stops for any reason, Your Time tells you with a notification.</item>
+        <item>On Android 12 and older this is already allowed, so you can continue.</item>
+        <item>Tap Allow notifications above.</item>
+        <item>Choose Allow in the system pop-up.</item>
+    </string-array>
+
+    <string-array name="guide_p4">
+        <item>Keep it running in the background</item>
+        <item>Phones try to save battery by stopping background apps. Your Time must be allowed to keep running.</item>
+        <item>Vivo, Xiaomi, Oppo, Samsung and Huawei stop apps the most. If protection stops later, repeat this step.</item>
+        <item>Tap Open battery settings above.</item>
+        <item>Find Your Time.</item>
+        <item>Choose Unrestricted, Don\'t optimize or Allow (the word depends on your phone).</item>
+        <item>Follow the tip for your phone brand below. Also lock the app in the Recent apps screen if your phone allows it.</item>
+    </string-array>
+
+    <string-array name="guide_p5">
+        <item>Tour of the Home screen</item>
+        <item>Home is your control room. From top to bottom:</item>
+        <item>If a permission is missing, a Setup needed card appears at the top. Tap its buttons to fix it.</item>
+        <item>Our Store button (top right): opens our store in your browser.</item>
+        <item>Protection: the master switch. On means every rule works. Turning it off waits for a countdown so you cannot switch it off in a weak moment.</item>
+        <item>Focus mode: one switch to block reels in every app (see step 10).</item>
+        <item>Global reels mode: sets one mode for all your apps at once (see step 9).</item>
+        <item>Today\'s total: how many reels you watched today, with a count per app.</item>
+        <item>Your apps: every added app with its mode. Tap one to change it.</item>
+    </string-array>
+
+    <string-array name="guide_p6">
+        <item>Add your apps</item>
+        <item>Your Time only works in apps you add. Add every app where you scroll reels or shorts.</item>
+        <item>Apps without special rules still work: Your Time recognizes full-screen swipe-up videos by itself.</item>
+        <item>Open the Apps tab in the bottom bar.</item>
+        <item>Tap Add app (top right).</item>
+        <item>Search or scroll and tap an app. YouTube and Instagram are listed first, any installed app works.</item>
+        <item>The app appears as a card. Choose its Reels / Shorts mode from the dropdown on the card.</item>
+        <item>The bin icon removes an app. Removing waits for the countdown.</item>
+    </string-array>
+
+    <string-array name="guide_p7">
+        <item>The three modes</item>
+        <item>Every app has one mode. You choose it on the app\'s card in the Apps tab.</item>
+        <item>Start with Counter for a few days to see your real habit, then move to Blocked.</item>
+        <item>Blocked permanently: the Reels / Shorts tab is covered and reels opened inside the app are sent back. A reel opened from a shared link may play, but only that one.</item>
+        <item>Open with counter: reels work normally and a small character counts every new reel. At your limit you get a warning or the app closes.</item>
+        <item>Unrestricted: nothing is touched. Reels are still counted silently, so Today\'s total stays true.</item>
+    </string-array>
+
+    <string-array name="guide_p8">
+        <item>Global reels mode</item>
+        <item>A shortcut that sets the mode of every app in one tap, instead of changing apps one by one.</item>
+        <item>Making a mode stricter is instant. Relaxing it (for example Blocked to Unrestricted) waits for the countdown.</item>
+        <item>Go to Home and find the Global reels mode card.</item>
+        <item>Tap the button and pick a mode. All your apps change together.</item>
+        <item>It shows Mixed when your apps have different modes.</item>
+        <item>Changed by mistake? Tap Restore previous app modes to go back.</item>
+        <item>Want one app different? Open the Apps tab and set that app on its own card.</item>
+    </string-array>
+
+    <string-array name="guide_p9">
+        <item>Focus mode</item>
+        <item>Your emergency brake for study, work or sleep. One switch blocks reels in every app.</item>
+        <item>Your own modes are not lost. They work again as soon as Focus mode is off.</item>
+        <item>On Home, switch Focus mode ON.</item>
+        <item>Every app you added becomes fully Blocked, whatever its own mode is.</item>
+        <item>Home and the Apps tab show a red note so you know why app modes are overridden.</item>
+        <item>To switch it off, flip the switch and wait for the countdown. You can cancel during the countdown.</item>
+        <item>Faster: swipe down your Quick Settings panel, tap Edit and drag the Focus mode tile in. Now it is one tap from anywhere.</item>
+    </string-array>
+
+    <string-array name="guide_p10">
+        <item>Schedules</item>
+        <item>A schedule turns on Focus-style blocking by itself at the times you choose, for example study hours or bedtime.</item>
+        <item>While a schedule is active every app is fully blocked, and Home tells you so. After it ends your normal modes return.</item>
+        <item>Go to Settings > Schedule and tap Add schedule.</item>
+        <item>Type a name, for example Study or Sleep.</item>
+        <item>Tap the days it should repeat on.</item>
+        <item>Set the start and end time. Nights are fine: 22:00 to 07:00 crosses midnight.</item>
+        <item>Tap Save. Use the switch on the schedule to pause it without deleting it.</item>
+    </string-array>
+
+    <string-array name="guide_p11">
+        <item>Keywords</item>
+        <item>Hide or skip posts and reels about things you do not want to see, like a game, a topic or a creator.</item>
+        <item>Very short keywords (one or two letters) match too much text. The app warns you.</item>
+        <item>Open the Keywords tab and type a word, for example gta.</item>
+        <item>Matching ignores capital letters and looks inside words, so gta also finds GTA6. Turn on Whole word only for exact matches.</item>
+        <item>Works in: pick certain apps, or leave it empty to use it in every app you added.</item>
+        <item>Action: Default (swipe away in reels, cover in feeds), Cover, Auto-swipe, or Block (cover at once and go back).</item>
+        <item>In the Apps tab, make sure Keyword filter is ON for each app you want filtered.</item>
+        <item>See what was caught in the Match log.</item>
+    </string-array>
+
+    <string-array name="guide_p12">
+        <item>Limits</item>
+        <item>These settings control Open with counter mode. Find them in Settings > Limits.</item>
+        <item>The session counter starts again from zero when you close the app and open it again.</item>
+        <item>Session limit: how many reels you allow yourself in one session.</item>
+        <item>When the limit is reached: Warning only, or Close the app.</item>
+        <item>With Close the app, choose a break (none, 5 or 10 minutes) before the app can be opened again.</item>
+        <item>Daily total resets at: the time your Today count starts again. Midnight by default.</item>
+    </string-array>
+
+    <string-array name="guide_p13">
+        <item>Safety countdown</item>
+        <item>Your Time is built so you cannot undo your own rules in a weak moment.</item>
+        <item>Change the wait in Settings > Limits > Countdown. Default 30 seconds, minimum 5.</item>
+        <item>Anything that relaxes protection waits for a countdown: turning Protection or Focus mode off, relaxing a mode, removing an app, a keyword or a schedule.</item>
+        <item>A banner shows the seconds left. Tap Cancel to keep protection on.</item>
+        <item>Making things stricter is always instant.</item>
+    </string-array>
+
+    <string-array name="guide_p14">
+        <item>More tools</item>
+        <item>A few more things worth knowing.</item>
+        <item>Make a backup before you reinstall the app or change phone.</item>
+        <item>Stats tab: reels per day, week or month, and per app.</item>
+        <item>Settings > General: Dark theme and Language.</item>
+        <item>Settings > Character: upload your own animated character (Lottie JSON or animated WebP, max 500 KB).</item>
+        <item>Settings > Backup and restore: Export saves your apps, keywords, settings and stats to a file. Import brings them back.</item>
+    </string-array>
+
+    <string-array name="guide_p15">
+        <item>You are ready</item>
+        <item>Final check of your permissions:</item>
+        <item>Your Time checks itself at every start, restart and update. If something is missing, Home shows a card \"Your Time needs attention\" with the one step that fixes it.</item>
+        <item>Open the Apps tab and add your first app.</item>
+        <item>Choose its mode. Counter is a good start.</item>
+        <item>Open that app and test with a short session. Use a demo account first, because automatic swiping can look like bot behaviour to a platform.</item>
+        <item>After a restart or an update, look at Home. If you see Setup needed or Your Time needs attention, follow the step shown there.</item>
+    </string-array>
+</resources>
