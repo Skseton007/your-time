@@ -74,10 +74,26 @@ class KeeperService : Service() {
         override fun onReceive(c: Context, i: Intent) {
             when (i.action) {
                 Intent.ACTION_SCREEN_OFF -> { stopPolling(); front = null; evaluate("screen off"); Repo.flush() }
-                // Screen on behind the lock screen: nothing can be opened yet, wait for the unlock.
-                Intent.ACTION_SCREEN_ON -> if (unlocked()) startPolling()
+                // Screen on behind the lock screen: nothing can be opened yet, wait for the unlock. vivo freezes the
+                // app while locked and can drop ACTION_USER_PRESENT, so a light 1 s check runs ONLY while the lock
+                // screen is showing (no usage query) and starts the real look the moment the phone is unlocked.
+                Intent.ACTION_SCREEN_ON -> kick()
                 else -> startPolling()          // unlocked
             }
+        }
+    }
+
+    /** Wake up if there is something to do: look now when unlocked, else wait for the unlock (screen on only). */
+    fun kick() {
+        if (!needed()) return
+        if (unlocked()) startPolling()
+        else if (getSystemService(PowerManager::class.java).isInteractive) { main.removeCallbacks(unlockWatch); main.post(unlockWatch) }
+    }
+
+    private val unlockWatch = object : Runnable {
+        override fun run() {
+            if (polling || !needed() || !getSystemService(PowerManager::class.java).isInteractive) return
+            if (unlocked()) startPolling() else main.postDelayed(this, UNLOCK_CHECK_MS)
         }
     }
 
@@ -116,18 +132,20 @@ class KeeperService : Service() {
             // Protection switched on/off or apps added/removed: wake up or go fully to sleep (no idle timer).
             dataJob = scope.launch {
                 Repo.data.map { it.settings.master && it.apps.isNotEmpty() }.distinctUntilChanged().collect { on ->
-                    if (on) { if (unlocked()) startPolling() }
+                    if (on) kick()
                     else { stopPolling(); evaluate("nothing to guard") }
                 }
             }
         }
-        if (unlocked()) startPolling() else evaluate("start, locked or screen off")
+        instance = this
+        if (unlocked()) startPolling() else { evaluate("start, locked or screen off"); kick() }
         return START_STICKY
     }
 
     private fun startPolling() {
         hotUntil = SystemClock.uptimeMillis() + HOT_MS
         if (polling || !needed()) return
+        main.removeCallbacks(unlockWatch)
         polling = true
         lastEval = 0
         main.removeCallbacks(tick); main.post(tick)
@@ -136,6 +154,7 @@ class KeeperService : Service() {
     private fun stopPolling() {
         polling = false
         main.removeCallbacks(tick)
+        main.removeCallbacks(unlockWatch)
     }
 
     private val tick = object : Runnable {
@@ -201,6 +220,7 @@ class KeeperService : Service() {
 
     override fun onDestroy() {
         running = false
+        if (instance === this) instance = null
         stopPolling()
         dataJob?.cancel()
         scope.cancel()
@@ -216,14 +236,18 @@ class KeeperService : Service() {
         private const val CALM_POLL_MS = 1_000L   // after HOT_MS without an app change
         private const val HOT_MS = 10_000L
         private const val EVAL_MS = 5_000L        // full on/off decision at least this often while looking
+        private const val UNLOCK_CHECK_MS = 1_000L // lock screen showing: is the phone unlocked yet? (no usage query)
         @Volatile var running = false
+        @Volatile private var instance: KeeperService? = null
         /** Last app that came to the front, as the switcher sees it (debug panel). */
         @Volatile var currentFront: String? = null
 
         /** Switcher: only when the permissions are there. Safe to call any time. */
         fun startKeepOn(c: Context) {
             val app = c.applicationContext
-            if (running || !PaymentGuard.switcher(app)) return
+            // Already running: make sure it is awake (an unlock broadcast can be lost while vivo froze the app).
+            if (running) { instance?.let { k -> k.main.post { k.kick() } }; return }
+            if (!PaymentGuard.switcher(app)) return
             runCatching { app.startForegroundService(Intent(app, KeeperService::class.java)) }
         }
     }

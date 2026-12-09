@@ -286,8 +286,12 @@ flowchart LR
   reels screen.
 - **Overlays** (`Overlays.kt`): covers, the counter popup, banners and the choice dialog, drawn as
   `TYPE_ACCESSIBILITY_OVERLAY` so they sit below the status bar and vanish when you leave the app.
-- **Switcher** (`KeeperService`): polls usage events (every 400 ms, only while the screen is on and
-  unlocked) and adds GuardService to `enabled_accessibility_services` only while a chosen app is in front.
+- **Switcher** (`KeeperService`): reads usage events only while the phone is unlocked with the screen on
+  and protection is on with at least one chosen app (otherwise no timer at all). 400 ms ticks for 10 s
+  after an unlock or app change, then 1 s; the on/off decision runs only when something changed. It adds
+  GuardService to `enabled_accessibility_services` only while a chosen app is in front.
+- **Stats saving**: reel counts and keyword logs are saved in 5-second batches and at once when you
+  leave the app or the screen turns off.
 - **Self-healing**: `SelfCheck` runs at process start, boot, update and app open; `WatchdogJob` (a
   15-minute persisted job) restarts the switcher after crashes; `BootReceiver` restores it after a reboot.
 - **ComponentGuard**: when Protection is off, the accessibility component is disabled, so the service is
@@ -413,8 +417,9 @@ messages, posts and search keep working (keywords can also cover feed posts if y
 Yes, but with a countdown (30 s by default). That's on purpose. You can lower it in Settings (minimum 5 s).
 
 **Does it drain the battery?**
-In switcher mode it is fully off outside your chosen apps, and the switcher only polls while the screen
-is on and unlocked.
+In switcher mode it is fully off outside your chosen apps. The switcher sleeps with the screen off, on
+the lock screen and while protection is off; while you use the phone it does one small check per
+second (faster right after you unlock or change apps). No wake locks, alarms or network.
 
 **Does it need root?**
 No. The optional `adb` command is run once from a computer; no root needed.
