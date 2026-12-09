@@ -287,8 +287,9 @@ flowchart LR
 - **Overlays** (`Overlays.kt`): covers, the counter popup, banners and the choice dialog, drawn as
   `TYPE_ACCESSIBILITY_OVERLAY` so they sit below the status bar and vanish when you leave the app.
 - **Switcher** (`KeeperService`): reads usage events only while the phone is unlocked with the screen on
-  and protection is on with at least one chosen app (otherwise no timer at all). 400 ms ticks for 10 s
-  after an unlock or app change, then 1 s; the on/off decision runs only when something changed. It adds
+  and protection is on with at least one chosen app (otherwise no timer at all). 400 ms ticks on
+  Home/Recents and for 10 s after an unlock or app change, 2 s while you stay in another app; the on/off
+  decision runs only when something changed. It adds
   GuardService to `enabled_accessibility_services` only while a chosen app is in front.
 - **Stats saving**: reel counts and keyword logs are saved in 5-second batches and at once when you
   leave the app or the screen turns off.
@@ -418,8 +419,9 @@ Yes, but with a countdown (30 s by default). That's on purpose. You can lower it
 
 **Does it drain the battery?**
 In switcher mode it is fully off outside your chosen apps. The switcher sleeps with the screen off, on
-the lock screen and while protection is off; while you use the phone it does one small check per
-second (faster right after you unlock or change apps). No wake locks, alarms or network.
+the lock screen and while protection is off; while you use other apps it does one small check every
+2 seconds (faster on the home screen and right after you unlock or change apps). No wake locks, alarms
+or network.
 
 **Does it need root?**
 No. The optional `adb` command is run once from a computer; no root needed.
