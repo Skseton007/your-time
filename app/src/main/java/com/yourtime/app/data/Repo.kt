@@ -71,8 +71,31 @@ object Repo {
 
     fun mutate(f: (AppData) -> AppData) {
         data.update(f)
+        statsJob?.cancel(); statsJob = null      // this save includes any batched stats
         saveTrigger.trySend(Unit)
         ensureTicker()
+    }
+
+    /**
+     * Reel counts and keyword-match logs: changed in memory at once (UI and counter see them), saved in one batch
+     * at most every [STATS_SAVE_MS] instead of one full-file write per reel. [flush] saves at once (app left,
+     * screen off, service stopped), so at most a few seconds of counts can be lost if the process is killed.
+     */
+    private var statsJob: Job? = null
+    private const val STATS_SAVE_MS = 5_000L
+
+    private fun mutateStats(f: (AppData) -> AppData) {
+        data.update(f)
+        if (statsJob?.isActive == true) return
+        statsJob = scope.launch { delay(STATS_SAVE_MS); saveTrigger.trySend(Unit) }
+    }
+
+    /** Save batched stats now (no-op when nothing is waiting). */
+    fun flush() {
+        val j = statsJob ?: return
+        if (!j.isActive) return
+        j.cancel(); statsJob = null
+        saveTrigger.trySend(Unit)
     }
 
     private fun settings(f: (AppSettings) -> AppSettings) = mutate { it.copy(settings = f(it.settings)) }
@@ -276,13 +299,13 @@ object Repo {
 
     // ---------------------------------------------------------------- stats
 
-    fun addReel(pkg: String) = mutate { d ->
+    fun addReel(pkg: String) = mutateStats { d ->
         val k = dayKey(d = d)
         val day = d.stats[k] ?: emptyMap()
         d.copy(stats = d.stats + (k to (day + (pkg to ((day[pkg] ?: 0) + 1)))))
     }
 
-    fun logMatch(pkg: String, keyword: String) = mutate { d ->
+    fun logMatch(pkg: String, keyword: String) = mutateStats { d ->
         val k = dayKey(d = d)
         val byPkg = d.log[k] ?: emptyMap()
         val byKw = byPkg[pkg] ?: emptyMap()

@@ -10,6 +10,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -17,16 +18,19 @@ import kotlinx.coroutines.launch
 class FocusTileService : TileService() {
     private var job: Job? = null
 
+    /** Only while the Quick Settings panel is open: redraw on every data change; tick once a second only while the
+     *  "stopping in N s" countdown runs (no timer otherwise). */
     override fun onStartListening() {
+        job?.cancel()
         job = CoroutineScope(Dispatchers.Main).launch {
-            while (isActive) {
+            Repo.data.collectLatest { d ->
                 refresh()
-                delay(if (Repo.data.value.pending.any { it.kind == "FOCUS_OFF" }) 1000 else 4000)
+                while (isActive && d.pending.any { it.kind == "FOCUS_OFF" }) { delay(1000); refresh() }
             }
         }
     }
 
-    override fun onStopListening() { job?.cancel() }
+    override fun onStopListening() { job?.cancel(); job = null }
 
     override fun onClick() {
         val d = Repo.data.value
