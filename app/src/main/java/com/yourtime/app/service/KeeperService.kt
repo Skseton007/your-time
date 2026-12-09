@@ -59,6 +59,7 @@ class KeeperService : Service() {
     private var lastTs = 0L                // newest event already handled
     private var cursor = 0L
     private var ime: Set<String> = emptySet()
+    private var launchers: Set<String> = emptySet()   // Home / Recents apps
     private var polling = false
     private var hotUntil = 0L              // uptime: fast ticks until then
     private var lastEval = 0L              // uptime of the last full decision
@@ -123,6 +124,11 @@ class KeeperService : Service() {
             running = true
             ime = runCatching { getSystemService(InputMethodManager::class.java).enabledInputMethodList.map { it.packageName }.toSet() }
                 .getOrDefault(emptySet())
+            launchers = runCatching {
+                packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
+                    .map { it.activityInfo.packageName }.toSet()
+            }.getOrDefault(emptySet()) + setOf("com.android.launcher3", "com.bbk.launcher2", "com.vivo.launcher",
+                "com.android.systemui", "com.vivo.privacylauncher", "com.vivo.xspace")
             runCatching {
                 contentResolver.registerContentObserver(Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES), false, observer)
             }
@@ -167,7 +173,10 @@ class KeeperService : Service() {
             // Full decision only when needed: new front app, a hold that is about to end, or a periodic safety check.
             val wall = System.currentTimeMillis()
             if (changed || wall < PaymentGuard.heldUntil + POLL_MS * 2 || now - lastEval >= EVAL_MS) evaluate(null)
-            main.postDelayed(this, if (now < hotUntil) POLL_MS else CALM_POLL_MS)
+            // Fast where a chosen app is usually opened from (Home / Recents) and right after a change; slow while
+            // you stay in another app (a direct jump from there into a chosen app is seen within CALM_POLL_MS).
+            val fast = now < hotUntil || front == null || front in launchers
+            main.postDelayed(this, if (fast) POLL_MS else CALM_POLL_MS)
         }
     }
 
@@ -233,7 +242,7 @@ class KeeperService : Service() {
     companion object {
         const val CHANNEL = "keeper"
         private const val POLL_MS = 400L          // fast ticks: right after unlock or an app change
-        private const val CALM_POLL_MS = 1_000L   // after HOT_MS without an app change
+        private const val CALM_POLL_MS = 2_000L   // staying in another (not chosen) app after HOT_MS
         private const val HOT_MS = 10_000L
         private const val EVAL_MS = 5_000L        // full on/off decision at least this often while looking
         private const val UNLOCK_CHECK_MS = 1_000L // lock screen showing: is the phone unlocked yet? (no usage query)
