@@ -225,6 +225,7 @@ class GuardService : AccessibilityService() {
             leftAt = SystemClock.uptimeMillis(); leftSeq = fgSeq
         }
         active = false
+        Repo.flush()
         // Switcher mode: being switched off is normal. Paused for a payment app on purpose: not an error either.
         if (wasUp && Repo.data.value.settings.master && !PaymentGuard.switcher(this) && PaymentGuard.pausedFor(this).isEmpty())
             Notifier.protectionOff(this)
@@ -399,6 +400,7 @@ class GuardService : AccessibilityService() {
         setInfo(false)
         ov.hideAll()
         Repo.devInfo.value = ""
+        Repo.flush()          // left the app: save this visit's batched counts now
         inReelsPrev = false; pendKey = null; countedKey = null; dialogFor = null
     }
 
