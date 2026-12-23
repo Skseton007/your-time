@@ -33,3 +33,14 @@ Instagram 3x: not in the list 3 s later, OFF about 90-170 ms after its resume (t
 ## Not tested
 YouTube (disabled on the phone). Lock/unlock with the new code. Recovery after a real vivo kill with battery use allowed (needs the owner's
 "Allow" tap, then a day of use). Break banner, keyword covers and the payment-list countdown after the change.
+
+## Payment apps re-checked (0.7.1, 2026-12-23)
+- `KeeperService`: a payment app coming to the top now sets a 15 s hold even while we are off (a slow start or app lock could
+  outlast the old 2.5 s), released 0.3 s after it leaves. The front app is read again right before every switch-on and in
+  `startCheck`, so an old look can never switch us on inside another app.
+- Results (list state read 1-3.5 s after opening; 0 = Your Time is off): Home -> PhonePe, Paytm for Business, super.money,
+  Groww, Binance, Flipkart: 0 in all 6, no warning words on the screen. Instagram -> payment app without Home: 0 in 5/5.
+  Recents: 0. Calculator, Settings, Chrome, Gmail, Edits: 0. These ran on the first 0.7.1 build (2.5 s release).
+- Final build: 12 fast Instagram <-> payment switches (0.3 / 0.8 / 1.5 s): Instagram on within 1.2 s 12/12, on inside a
+  payment app 0/12, no Accessibility settings screen opened.
+- Once a vivo security screen (`com.vivo.safecenter`) showed over Paytm for Business; not reproduced, text not read. Your Time was off.

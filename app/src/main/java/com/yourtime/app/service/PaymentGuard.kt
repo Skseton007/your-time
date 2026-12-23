@@ -102,6 +102,9 @@ object PaymentGuard {
     @Volatile var heldAt = 0L          // wall clock
     @Volatile var heldUntil = 0L
 
+    /** The payment app that caused a long hold is gone again: a chosen app may switch on at once. */
+    fun releaseHold() { heldUntil = minOf(heldUntil, System.currentTimeMillis() + 300) }
+
     fun turnOn(c: Context, why: String): Boolean {
         if (isListed(c)) return true
         val ok = setOwnEnabled(c, true)

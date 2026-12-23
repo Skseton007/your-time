@@ -78,9 +78,11 @@ class KeeperService : Service() {
 
     /** From Android (binder thread): an app's process came to the top or left it. */
     private fun onFrontCallback(uid: Int, front: Boolean) {
-        if (front && uid in paymentUids) {
-            // Step aside at once, before the payment app's own check. The hold ends by itself if it did not really open.
-            if (PaymentGuard.isListed(this)) PaymentGuard.turnOff(this, "payment app opening", holdMs = 2_500)
+        if (uid in paymentUids) {
+            // Step aside at once and stay away while it starts (a slow start or app lock can take seconds), also when we
+            // were just about to switch on. A chosen app that really comes to the front later ends the hold by itself.
+            if (front) PaymentGuard.turnOff(this, "payment app opening", holdMs = 15_000)
+            else PaymentGuard.releaseHold()
             main.post { burst() }
         } else if (uid in targetUids) main.post { burst() }
     }
@@ -271,6 +273,8 @@ class KeeperService : Service() {
             main.removeCallbacks(recheck); main.postDelayed(recheck, left + 50)    // still the same app then? back on
         }
         val listed = PaymentGuard.isListed(this)
+        // The last word before switching on: is the chosen app STILL in front? (never act on an old look)
+        if (want && !listed && readEvents() && front != f) { evaluate(why); return }
         if (want && !listed) {
             if (PaymentGuard.turnOn(this, "front: $f")) { lastOn = SystemClock.uptimeMillis(); main.removeCallbacks(startCheck); main.postDelayed(startCheck, 3_000) }
         }
@@ -287,6 +291,7 @@ class KeeperService : Service() {
      * not running" after a crash or kill), take our entry out and put it back, twice at most per visit.
      */
     private val startCheck: Runnable = Runnable {
+        readEvents()
         val f = front
         if (f == null || Repo.data.value.apps.none { it.pkg == f } || !PaymentGuard.isListed(this)) return@Runnable
         val up = GuardService.instance != null

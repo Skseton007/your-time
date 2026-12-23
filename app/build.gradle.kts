@@ -17,8 +17,8 @@ android {
         applicationId = "com.yourtime.app"
         minSdk = 28
         targetSdk = 34
-        versionCode = 12
-        versionName = "0.7.0"
+        versionCode = 14
+        versionName = "0.7.1"
     }
 
     signingConfigs {

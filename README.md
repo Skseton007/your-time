@@ -15,7 +15,7 @@
   <img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white">
   <img alt="Offline" src="https://img.shields.io/badge/internet-not%20used-blue">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.7.0-orange">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.7.1-orange">
 </p>
 
 ---
