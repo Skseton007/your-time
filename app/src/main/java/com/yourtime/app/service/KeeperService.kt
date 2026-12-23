@@ -83,7 +83,9 @@ class KeeperService : Service() {
             // were just about to switch on. A chosen app that really comes to the front later ends the hold by itself.
             if (front) PaymentGuard.turnOff(this, "payment app opening", holdMs = 15_000)
             else PaymentGuard.releaseHold()
-            main.post { burst() }
+            // Looking around is only needed when a chosen app was in front a moment ago. Using payment apps from Home
+            // costs nothing more: the next chosen app reports itself.
+            main.post { if (Repo.data.value.apps.any { it.pkg == this.front }) burst() }
         } else if (uid in targetUids) main.post { burst() }
     }
 

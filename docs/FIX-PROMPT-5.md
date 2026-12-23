@@ -60,3 +60,9 @@ YouTube (disabled on the phone). Lock/unlock with the new code. Recovery after a
 - Phone, not Your Time: on battery 10:04-15:11 the phone lost 662 mAh, 311 of them with the screen off (51 min). Top users super.money 35.9,
   launcher 32.0 mAh. The Wi-Fi hotspot is on (ap0 tethered, 1 client; last start in the log 2026-12-21 19:20). Left as it is.
 - Still open: a day on battery, lock/unlock, a real vivo kill with the exemption, YouTube (disabled on the phone).
+
+## Background check (0.7.3, 2026-12-23)
+- Per-thread CPU on Home, 50 s, 0.7.2: 11.7 ms in total (8.5 ms main thread), 39 wakeups. 0.6.0 was 310 ms / 90 s, 393 wakeups.
+- Payment apps opened from Home no longer start a 3 s look-around (`onFrontCallback`): only when a chosen app was in front before.
+- Regression on 0.7.3: Instagram counter 6/7 within 1.1 s (the miss was the first open right after the install; there 1.5 s later),
+  on inside payment apps 0/5, off at screen off.
