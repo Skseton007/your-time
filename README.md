@@ -162,11 +162,11 @@ Also lock Your Time in the Recent apps screen, if your phone can do that.
 <summary><b>Automatic mode: off everywhere, on only in your chosen apps</b></summary>
 <br>
 
-This keeps payment apps happy and uses the least battery. It needs a computer **once**.
+Your Time is then on only while one of your chosen apps is open. This uses the least battery. It needs a computer **once**.
 
-1. In the app: **Settings → Payment apps → Open Usage access** → allow Your Time.
+1. On the phone: open the settings, search for **Usage access** and allow Your Time.
 2. On the computer: install [Android platform-tools](https://developer.android.com/tools/releases/platform-tools).
-3. On the phone: turn on **USB debugging** in Developer options and connect the cable.
+3. On the phone again: turn on **USB debugging** in Developer options and connect the cable.
 4. Run this command (the app has a **Copy command** button for it):
 
    ```bash
@@ -176,20 +176,6 @@ This keeps payment apps happy and uses the least battery. It needs a computer **
 After this, the Accessibility switch of Your Time looks **off** whenever you are outside your chosen apps. That is normal:
 the app switches itself. Android keeps this permission when you update, but removes it when you uninstall.
 </details>
-
----
-
-## Payment and bank apps
-
-Many payment apps (super.money, PhonePe and others) do not open while an accessibility service is on. Your Time takes care
-of this:
-
-- **With automatic mode** (see [Permissions](#permissions-and-why)): Your Time is on only inside your chosen apps. When you leave them, it
-  switches itself off, so payment apps never see it. Tested on a real phone: 28 payment app openings, 0 warnings.
-- **Without it:** Your Time switches itself off when a payment app opens, and shows a **turn back on** button.
-
-The list of payment apps is built in, and you can change it: Settings → Payment apps. Your Time only ever switches
-**itself**, never another app.
 
 ---
 
@@ -214,7 +200,6 @@ The whole code is here, so anyone can check this.
 | **Reacts faster** | The counter and the covers are there about a second after you open a chosen app. |
 | **Comes back by itself** | If the phone stops the app in the background, it starts again on its own. |
 | **Much less battery** | It no longer looks again and again which app is open. Android tells it. |
-| **Safer with payment apps** | It waits longer while a payment app starts, and looks again before it switches on. |
 
 All versions: [Releases](https://github.com/Skseton007/your-time/releases).
 
@@ -262,9 +247,7 @@ an [issue](https://github.com/Skseton007/your-time/issues) with the name and ver
 <summary><b>What are the known limits?</b></summary>
 <br>
 
-- A payment app that you open **directly from a link inside** a chosen app can still see Your Time for a moment. Opening it
-  from Home, Recents or a notification is safe.
-- If you **force-stop** Your Time while a payment app is open, it comes back when you open it again or restart the phone.
+- If you **force-stop** Your Time, it comes back when you open it again or restart the phone.
 - **Advanced Protection** (Android 16) allows only verified accessibility tools. While it is on, Your Time stays off and
   tells you why.
 </details>
