@@ -413,4 +413,15 @@
         <item>वह ऐप खोलकर छोटे सेशन से टेस्ट करें। पहले डेमो अकाउंट इस्तेमाल करें, क्योंकि ऑटोमैटिक स्वाइप प्लेटफ़ॉर्म को बॉट जैसा व्यवहार लग सकता है।</item>
         <item>रीस्टार्ट या अपडेट के बाद होम देखें। अगर \"सेटअप ज़रूरी है\" या \"Your Time पर ध्यान दें\" दिखे, तो वहाँ दिखाया गया कदम अपनाएँ।</item>
     </string-array>
+    <!-- 0.7.0 -->
+    <string name="attn_battery">आपका फ़ोन बैकग्राउंड में Your Time को रोक रहा है। फ़ोन इसे बंद कर दे तो यह घंटों बंद रह सकता है। बटन दबाकर अनुमति दें चुनें।</string>
+    <string name="attn_battery_btn">बैकग्राउंड में चलने दें</string>
+    <string name="app_disabled">यह ऐप इस फ़ोन में बंद है या इंस्टॉल नहीं है।</string>
+    <string name="app_in_payment">यह ऐप पेमेंट लिस्ट में है, इसलिए Your Time यहाँ हमेशा बंद रहता है।</string>
+    <string name="app_daily_reached">आज की लिमिट पूरी: रोज़ाना रीसेट तक ब्लॉक।</string>
+    <string name="daily_limit">हर ऐप की रोज़ की लिमिट</string>
+    <string name="daily_limit_hint">एक ऐप में इतनी रील देखने के बाद, रोज़ाना रीसेट तक वहाँ रील ब्लॉक रहेंगी।</string>
+    <string name="daily_limit_off">बंद</string>
+    <string name="pk_daily">रोज़ की लिमिट ढीली करना</string>
+    <string name="pk_pay_add">पेमेंट लिस्ट में जोड़ना</string>
 </resources>

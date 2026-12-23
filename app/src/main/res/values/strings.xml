@@ -425,4 +425,15 @@
         <item>Open that app and test with a short session. Use a demo account first, because automatic swiping can look like bot behaviour to a platform.</item>
         <item>After a restart or an update, look at Home. If you see Setup needed or Your Time needs attention, follow the step shown there.</item>
     </string-array>
+    <!-- 0.7.0 -->
+    <string name="attn_battery">Your phone limits Your Time in the background. When it closes the app, it can stay off for hours. Tap the button and choose Allow.</string>
+    <string name="attn_battery_btn">Allow in background</string>
+    <string name="app_disabled">This app is turned off or not installed on this phone.</string>
+    <string name="app_in_payment">This app is on the payment list, so Your Time always stays off here.</string>
+    <string name="app_daily_reached">Daily limit reached: blocked until the daily reset.</string>
+    <string name="daily_limit">Daily limit per app</string>
+    <string name="daily_limit_hint">After this many reels in one app, reels there are blocked until the daily reset.</string>
+    <string name="daily_limit_off">Off</string>
+    <string name="pk_daily">Relaxing the daily limit</string>
+    <string name="pk_pay_add">Adding to the payment list</string>
 </resources>

@@ -14,6 +14,9 @@
     <!-- Read-only: is Android's Advanced Protection mode on? (it removes accessibility from non-tool apps on Android 17) -->
     <uses-permission android:name="android.permission.QUERY_ADVANCED_PROTECTION_MODE" tools:ignore="ProtectedPermissions" />
 
+    <!-- One-tap "Allow" dialog: without it Android delays our restart after the phone killed the app. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:ignore="BatteryLife" />
+
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -82,6 +85,8 @@
             android:name=".service.WatchdogJob"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <receiver android:name=".service.ReviveAlarm" android:exported="false" />
 
         <receiver android:name=".service.BootReceiver" android:exported="true">
             <intent-filter>

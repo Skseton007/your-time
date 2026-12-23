@@ -108,6 +108,8 @@ class Overlays(private val svc: AccessibilityService) {
         l.setItems(moving.map { CoverLayer.Item(it.key, RectF(it.rect), it.label, it.clip?.let { c -> RectF(c) }) })
     }
 
+    /** Covers drawn on the scrolling content (not the fixed tab cover). */
+    val movingCount get() = layer?.count ?: 0
     val coverCount get() = covers.size + (layer?.count ?: 0)
 
     /** The feed scrolled by dy pixels: move post covers with it right now (fixed tab covers stay where they are). */
@@ -162,7 +164,7 @@ class Overlays(private val svc: AccessibilityService) {
         if (counterRow == null) {
             val c = ctx()
             val kind = Repo.data.value.settings.character
-            val ch = CharacterView(c).apply { setSource(kind, CharacterStore.file(c, kind)); start() }
+            val ch = CharacterView(c).apply { setSource(kind, CharacterStore.file(c, kind)) }
             val tv = TextView(c).apply { setTextColor(Color.WHITE); textSize = 20f; typeface = Typeface.DEFAULT_BOLD }
             val td = TextView(c).apply { setTextColor(0xFFB5B5B5.toInt()); textSize = 12f; setPadding(dp(8f), 0, 0, 0) }
             val row = LinearLayout(c).apply {
@@ -183,7 +185,9 @@ class Overlays(private val svc: AccessibilityService) {
             try { wm.addView(row, lp) } catch (e: Exception) { return }
             counterRow = row; counterChar = ch; counterText = tv
         }
-        counterText?.text = count.toString()
+        // Lively for a moment at every new reel, then still: a constant 30 fps drew power the whole time.
+        val n = count.toString()
+        if (counterText?.text?.toString() != n) { counterText?.text = n; counterChar?.startFor(3_000) }
         counterToday?.let { it.text = todayLabel; it.visibility = if (today >= 0 && todayLabel.isNotEmpty()) View.VISIBLE else View.GONE }
     }
 

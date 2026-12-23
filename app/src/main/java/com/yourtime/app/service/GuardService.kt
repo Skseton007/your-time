@@ -33,6 +33,7 @@ import com.yourtime.app.engine.SNode
 import com.yourtime.app.engine.Snapshot
 import com.yourtime.app.util.LocaleUtil
 import kotlin.math.ceil
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 /**
@@ -143,7 +144,7 @@ class GuardService : AccessibilityService() {
     // ------------------------------------------------------------------ lifecycle
 
     override fun onServiceConnected() {
-        instance = this
+        instance = this; up = true
         rules = Rules.load(this)
         ov = Overlays(this)
         imePkgs = runCatching {
@@ -156,14 +157,17 @@ class GuardService : AccessibilityService() {
         setInfo(false)
         Notifier.clear(this)
         screenOff = object : BroadcastReceiver() {
-            override fun onReceive(c: Context, i: Intent) { if (active) deactivate(); switchOff("screen off", null) }
+            override fun onReceive(c: Context, i: Intent) { if (active) deactivate(); switchOff("screen off") }
         }
         ContextCompat.registerReceiver(this, screenOff, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
         Repo.applyDue()
         // Any settings change (mode, keywords, master switch, focus...) is applied at once: nothing stays hidden by mistake.
         settingsJob?.cancel()
         settingsJob = uiScope.launch {
-            Repo.data.collect {
+            // Reel counts and match logs also change the data: they must not tear down and rebuild the popup every reel.
+            Repo.data.distinctUntilChanged { a, b ->
+                a.settings == b.settings && a.apps == b.apps && a.keywords == b.keywords && a.schedules == b.schedules
+            }.collect {
                 if (it.keywords != lastKeywords) { matchedPosts.clear(); lastKeywords = it.keywords }   // keywords changed
                 if (!active) return@collect
                 if (!it.settings.master) deactivate()
@@ -172,17 +176,22 @@ class GuardService : AccessibilityService() {
         }
         PaymentGuard.onConnected(this)
         rootInActiveWindow?.packageName?.toString()?.let { onWindow(it, null) }
-        probes = 0; h.postDelayed(connectProbe, 600)
+        startProbe()
     }
 
-    /** Switched on while the shade / a dialog covered the chosen app: no window event may follow, so look again a few times. */
+    private fun startProbe() { probes = 0; h.removeCallbacks(connectProbe); h.postDelayed(connectProbe, 600) }
+
+    /**
+     * Switched on, but not working on the chosen app yet: the shade / a dialog covered it, or a pop-up of another app was
+     * in front for a moment. No window event may follow, so look again (quickly at first, then every 2 s for a while).
+     */
     private var probes = 0
     private val connectProbe = object : Runnable {
         override fun run() {
-            if (active || instance !== this@GuardService || ++probes > 8) return
+            if (active || instance !== this@GuardService || ++probes > (if (PaymentGuard.switcher(this@GuardService)) 60 else 8)) return
             val rp = rootInActiveWindow?.packageName?.toString()
             if (rp != null && Repo.data.value.apps.any { it.pkg == rp }) onWindow(rp, null)
-            if (!active) h.postDelayed(this, 700)
+            if (!active) h.postDelayed(this, if (probes < 8) 700 else 2_000)
         }
     }
 
@@ -190,11 +199,12 @@ class GuardService : AccessibilityService() {
      * Switcher mode (permissions granted): Your Time stays in Android's list ONLY while a chosen app is in front.
      * The service takes itself out the moment the chosen app is left: the fastest possible signal, before any
      * payment app can be reached through Home, Recents, the notification shade or a share sheet.
-     * [hold] = the chosen app that may still look "in front" in the usage events for a moment (KeeperService waits).
+     * Always with a hold: the app just left can still look "in front" in the usage events for a moment, and without it
+     * KeeperService switched us on and off again several times within 0.1 s.
      */
-    private fun switchOff(why: String, hold: String?) {
+    private fun switchOff(why: String) {
         if (!PaymentGuard.switcher(this)) return
-        PaymentGuard.turnOff(this, why, if (hold != null) HOLD_MS else 0)
+        PaymentGuard.turnOff(this, why, HOLD_MS)
     }
 
     override fun onInterrupt() {}
@@ -212,9 +222,12 @@ class GuardService : AccessibilityService() {
         super.onDestroy()
     }
 
+    private var up = false
+
     private fun shutdown() {
-        val wasUp = instance != null
-        instance = null
+        val wasUp = up
+        up = false
+        if (instance === this) instance = null     // a newer instance may already be running after a quick off/on
         h.removeCallbacksAndMessages(null)
         settingsJob?.cancel()
         runCatching { screenOff?.let { unregisterReceiver(it) } }
@@ -262,8 +275,7 @@ class GuardService : AccessibilityService() {
             if (front != pkg) ov.hideAll()
         }
         if (active && e.eventType == AccessibilityEvent.TYPE_VIEW_CLICKED && p == "com.android.systemui") {
-            val was = pkg
-            deactivate(); switchOff("tap in notification shade", was); return
+            deactivate(); switchOff("tap in notification shade"); return
         }
         when (e.eventType) {
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> onWindow(p, e.className?.toString())
@@ -274,6 +286,11 @@ class GuardService : AccessibilityService() {
                     val b = Rect()
                     runCatching { e.source?.getBoundsInScreen(b) }
                     if (b.height() >= resources.displayMetrics.heightPixels * 0.4f) ov.shiftCovers(-dy)
+                }
+                lastMove = SystemClock.uptimeMillis()
+                if (ov.movingCount > 0 && interval > COVER_INTERVAL) {     // covers must follow from the first moment
+                    interval = COVER_INTERVAL
+                    h.removeCallbacks(scanRun); scanPending = false
                 }
                 scheduleScan()
             }
@@ -292,6 +309,8 @@ class GuardService : AccessibilityService() {
         }
     }
 
+    private var breakHomeAt = 0L
+    private var lastMove = 0L            // last scroll in the chosen app
     private var clickGuardUntil = 0L
     private var lastActivityCls: String? = null
 
@@ -313,7 +332,7 @@ class GuardService : AccessibilityService() {
         // Payment / banking app opened: Your Time pauses itself so the app does not demand "turn off accessibility".
         if (PaymentGuard.isPayment(p) && PaymentGuard.pause(this, p)) return
         val d = Repo.data.value
-        if (!d.settings.master) { if (active) deactivate(); switchOff("protection off", null); return }
+        if (!d.settings.master) { if (active) deactivate(); switchOff("protection off"); return }
         // Click guard: a tap on a hidden post opened a new screen of the same app -> back out at once.
         if (cls != null && !cls.startsWith("android.") && !cls.startsWith("androidx.")) {
             if (active && p == pkg && SystemClock.uptimeMillis() < clickGuardUntil && lastActivityCls != null && cls != lastActivityCls) {
@@ -326,18 +345,18 @@ class GuardService : AccessibilityService() {
         val ap0 = rootInActiveWindow?.packageName?.toString()
         if (p == packageName) {
             // Own windows are ignored (Your Time's own screens: not a chosen app, so switch off).
-            if (ap0 == packageName) { val was = pkg; if (active) deactivate(); switchOff("Your Time opened", was) }
+            if (ap0 == packageName) { if (active) deactivate(); switchOff("Your Time opened") }
             return
         }
         // System share sheet / app chooser / system dialog really in front: it can open a payment app next.
         if ((p == "android" || p == "com.android.intentresolver") && ap0 == p) {
-            val was = pkg; if (active) deactivate(); switchOff("chooser / system screen", was); return
+            if (active) deactivate(); switchOff("chooser / system screen"); return
         }
         if (p == "com.android.systemui" || p == "android" || p in imePkgs ||
             p.contains("inputmethod", true) || p.contains("keyboard", true)) return
         // Home / Recents (the launcher is never a floating bubble): out of Android's list at once, before a card is tapped.
         if (p in launcherPkgs && p != pkg && PaymentGuard.switcher(this)) {
-            val was = pkg; if (active) deactivate(); switchOff("left to $p", was); return
+            if (active) deactivate(); switchOff("left to $p"); return
         }
         if (p != pkg && cls != null && (cls.startsWith("android.widget.") || cls.startsWith("android.view.") ||
                 cls.startsWith("android.app.Dialog"))) return
@@ -348,13 +367,12 @@ class GuardService : AccessibilityService() {
             if (ap == null || ap == pkg) return
         }
         if (d.apps.any { it.pkg == p }) { enter(p); return }
-        val was = pkg
         if (active) deactivate()
         // Left the chosen app (Home, Recents, another app): out of Android's list now. Only when that app is
         // really the active window, so a floating bubble never switches us off.
-        if (rootInActiveWindow?.packageName?.toString() == p) switchOff("left to $p", was)
+        if (rootInActiveWindow?.packageName?.toString() == p) switchOff("left to $p")
         else if (PaymentGuard.switcher(this)) h.postDelayed({      // window still changing: look once more
-            if (!active && rootInActiveWindow?.packageName?.toString() == p) switchOff("left to $p", was)
+            if (!active && rootInActiveWindow?.packageName?.toString() == p) switchOff("left to $p")
         }, 200)
     }
 
@@ -367,8 +385,14 @@ class GuardService : AccessibilityService() {
         val wall = System.currentTimeMillis()
         if (until > wall) {
             val mins = ceil((until - wall) / 60000.0).toInt()
-            ov.banner(LocaleUtil.wrap(this).getString(R.string.banner_break, mins))
-            performGlobalAction(GLOBAL_ACTION_HOME)
+            // Home switches this service off and with it the banner, so let the message be read first (app covered).
+            if (now < breakHomeAt) return
+            breakHomeAt = now + 1_800
+            val lc = LocaleUtil.wrap(this)
+            val m = resources.displayMetrics
+            ov.setCovers(listOf(CoverSpec("full", Rect(0, 0, m.widthPixels, m.heightPixels), lc.getString(R.string.cover_blocked))))
+            ov.banner(lc.getString(R.string.banner_break, mins))
+            h.postDelayed({ performGlobalAction(GLOBAL_ACTION_HOME) }, 1_600)
             return
         }
         active = true; pkg = p; enteredAt = now; clicked = false
@@ -402,6 +426,7 @@ class GuardService : AccessibilityService() {
         Repo.devInfo.value = ""
         Repo.flush()          // left the app: save this visit's batched counts now
         inReelsPrev = false; pendKey = null; countedKey = null; dialogFor = null
+        if (instance === this) startProbe()      // only a pop-up in between? then carry on as soon as the app is back
     }
 
     // ------------------------------------------------------------------ scanning
@@ -425,7 +450,10 @@ class GuardService : AccessibilityService() {
             // The chosen app is not in front: nothing of ours may stay on screen.
             ov.hideAll()
             // Quick settings / keyboard only cover it for a moment, anything else means we left the app.
-            if (rp != null && rp != "com.android.systemui" && rp !in imePkgs) deactivate()
+            if (rp != null && rp != "com.android.systemui" && rp !in imePkgs) {
+                deactivate()
+                if (rp in launcherPkgs) switchOff("left to $rp")
+            }
             return
         }
         val now = SystemClock.uptimeMillis()
@@ -542,7 +570,8 @@ class GuardService : AccessibilityService() {
         ov.setCovers(fixed)
         interval = when {
             inReels && key != null && key == countedKey && covers.isEmpty() -> CALM_INTERVAL
-            covers.isNotEmpty() -> COVER_INTERVAL   // covers must follow scrolling closely
+            // Covers on posts must follow scrolling closely. Standing still, or only the fixed tab cover: no hurry.
+            covers.any { !it.key.startsWith("tab") } -> if (inReels || now - lastMove < 1_200) COVER_INTERVAL else 200L
             else -> IDLE_INTERVAL
         }
 

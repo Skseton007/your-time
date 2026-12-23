@@ -250,6 +250,16 @@ private fun AttentionCard(issues: List<com.yourtime.app.service.SelfCheck.Issue>
                         runCatching { ctx.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                     }, modifier = Modifier.padding(top = 6.dp)) { Text(stringResource(R.string.pay_usage_btn)) }
                 }
+                com.yourtime.app.service.SelfCheck.Issue.BATTERY -> {
+                    Text(stringResource(R.string.attn_battery), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Button(onClick = {
+                        runCatching {
+                            @android.annotation.SuppressLint("BatteryLife")
+                            val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${ctx.packageName}"))
+                            ctx.startActivity(i)
+                        }.onFailure { runCatching { ctx.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } }
+                    }, modifier = Modifier.padding(top = 6.dp)) { Text(stringResource(R.string.attn_battery_btn)) }
+                }
                 com.yourtime.app.service.SelfCheck.Issue.BLOCKED -> {
                     Text(stringResource(R.string.attn_blocked), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (com.yourtime.app.service.SelfCheck.advancedProtection(ctx) == true)

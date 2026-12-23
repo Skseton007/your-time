@@ -112,6 +112,8 @@ class CharacterView(ctx: Context) : FrameLayout(ctx) {
     private val tick = object : Runnable {
         override fun run() {
             if (!running) return
+            // Not in the middle of a blink (it would keep its eyes closed).
+            if (animUntil != 0L && SystemClock.uptimeMillis() >= animUntil && (SystemClock.uptimeMillis() / 1000f) % 4.2f > 0.3f) { stop(); return }
             val l = lottie
             if (l != null) {
                 val dur = l.composition?.duration ?: 0f
@@ -157,7 +159,17 @@ class CharacterView(ctx: Context) : FrameLayout(ctx) {
         if (running) { running = false; start() }
     }
 
+    private var animUntil = 0L       // 0 = until stop()
+
+    /** Move for [ms], then stand still without drawing any frames. */
+    fun startFor(ms: Long) {
+        val until = SystemClock.uptimeMillis() + ms
+        if (!running) start()
+        animUntil = maxOf(animUntil, until)
+    }
+
     fun start() {
+        animUntil = 0L
         if (running) return
         running = true
         webp?.start()
@@ -173,6 +185,7 @@ class CharacterView(ctx: Context) : FrameLayout(ctx) {
     /** Special animation when the session limit is reached. */
     fun celebrate() {
         creature.celebrateUntil = SystemClock.uptimeMillis() + 2500
+        if (!running || animUntil != 0L) startFor(2_700)
         if (creature.visibility != View.VISIBLE) {
             repeat(3) { i ->
                 h.postDelayed({

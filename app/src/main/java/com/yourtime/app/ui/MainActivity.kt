@@ -194,6 +194,8 @@ private fun pendingLabelRes(kind: String): Int = when (kind) {
     "RESTORE_MODES" -> R.string.pk_restore
     "FILTER_OFF" -> R.string.pk_filter_off
     "REMOVE_KEYWORD" -> R.string.pk_remove_kw
+    "DAILY_LIMIT" -> R.string.pk_daily
+    "PAY_ADD" -> R.string.pk_pay_add
     "SCHED_OFF" -> R.string.pk_sched_off
     else -> R.string.pk_remove_sched
 }
@@ -208,7 +210,7 @@ fun PendingBanner() {
         d.pending.forEach { p ->
             val secs = ((p.applyAt - now) / 1000 + 1).coerceIn(0, d.settings.countdownSec.toLong())
             val name = when (p.kind) {
-                "SET_MODE", "REMOVE_APP", "FILTER_OFF" -> d.apps.firstOrNull { it.pkg == p.key }?.label
+                "SET_MODE", "REMOVE_APP", "FILTER_OFF", "PAY_ADD" -> d.apps.firstOrNull { it.pkg.equals(p.key, true) }?.label
                 else -> null
             }
             val label = stringResource(pendingLabelRes(p.kind)) + (if (name != null) ": $name" else "")

@@ -139,6 +139,19 @@ private fun AppCard(a: AppRule, global: ReelMode, effective: ReelMode) {
             Text(stringResource(R.string.right_now_fmt, modeLabel(effective)), color = MaterialTheme.colorScheme.error,
                 fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
         }
+        // Why nothing would ever show up in this app, said here instead of failing quietly.
+        val ctx = LocalContext.current
+        val enabled = remember(a.pkg, UiTick.resume.intValue) {
+            runCatching { ctx.packageManager.getApplicationInfo(a.pkg, 0).enabled }.getOrDefault(false)
+        }
+        val why = when {
+            !enabled -> R.string.app_disabled
+            com.yourtime.app.service.PaymentGuard.isPayment(a.pkg) -> R.string.app_in_payment
+            Repo.dailyLimitReached(a.pkg) -> R.string.app_daily_reached
+            else -> null
+        }
+        if (why != null) Text(stringResource(why), color = MaterialTheme.colorScheme.error,
+            style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 10.dp)) {
             Text(stringResource(R.string.keyword_filter), modifier = Modifier.weight(1f))
             Switch(checked = a.keywordFilter, onCheckedChange = { Repo.setKeywordFilter(a.pkg, it) })

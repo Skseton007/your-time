@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -154,6 +155,14 @@ fun SettingsScreen(openGuide: () -> Unit) {
                         FilterChip(selected = s.breakMinutes == m, onClick = { Repo.setBreakMinutes(m) },
                             label = { Text(if (m == 0) stringResource(R.string.no_break) else stringResource(R.string.break_min, m)) })
                     }
+                }
+            }
+            Text(stringResource(R.string.daily_limit), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 14.dp))
+            Text(stringResource(R.string.daily_limit_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(0, 20, 50, 100, 200).forEach { n ->
+                    FilterChip(selected = s.dailyLimit == n, onClick = { Repo.setDailyLimit(n) },
+                        label = { Text(if (n == 0) stringResource(R.string.daily_limit_off) else n.toString()) })
                 }
             }
             var cdText by remember(s.countdownSec) { mutableStateOf(s.countdownSec.toString()) }
@@ -428,6 +437,10 @@ private fun SwitcherDebug() {
             appendLine("Front app: ${com.yourtime.app.service.KeeperService.currentFront ?: "?"}")
             appendLine("Service in Android's list: ${pg.isListed(ctx)}, running: ${GuardService.instance != null}")
             appendLine("Keeper running: ${com.yourtime.app.service.KeeperService.running}")
+            appendLine("Told by Android (no polling): ${com.yourtime.app.service.KeeperService.eventDriven}")
+            appendLine("Battery unrestricted: ${com.yourtime.app.service.SelfCheck.batteryFree(ctx)}")
+            val (kills, last) = com.yourtime.app.service.SelfCheck.kills(ctx)
+            appendLine("Killed by the phone, last 24 h: $kills${last?.let { " (last ${fmt.format(java.util.Date(it))})" } ?: ""}")
             appendLine("Advanced Protection: ${com.yourtime.app.service.SelfCheck.advancedProtection(ctx) ?: "unknown"}")
             appendLine("Issues: ${com.yourtime.app.service.SelfCheck.issues(ctx).joinToString().ifEmpty { "none" }}")
             appendLine("--- last switches ---")

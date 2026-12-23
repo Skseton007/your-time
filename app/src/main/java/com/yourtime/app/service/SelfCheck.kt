@@ -20,7 +20,7 @@ import com.yourtime.app.util.LocaleUtil
  * notification when something that worked before is lost (or Android blocks the service).
  */
 object SelfCheck {
-    enum class Issue { GRANT_MISSING, USAGE_MISSING, BLOCKED }
+    enum class Issue { GRANT_MISSING, USAGE_MISSING, BLOCKED, BATTERY }
 
     private const val PREFS = "self_check"
     private const val CHANNEL = "attention"
@@ -36,7 +36,22 @@ object SelfCheck {
         if (!PaymentGuard.canToggle(c)) out += Issue.GRANT_MISSING
         if (!PaymentGuard.canSeeFront(c)) out += Issue.USAGE_MISSING
         if (blocked(c)) out += Issue.BLOCKED
+        if (!batteryFree(c)) out += Issue.BATTERY
         return out
+    }
+
+    /** Not battery-optimised. Otherwise Android puts us in its "restricted" group and the restart after a kill waits for hours. */
+    fun batteryFree(c: Context) = c.getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(c.packageName)
+
+    /** How often the phone killed the app in the last 24 h, and when last (null = never / unknown). */
+    fun kills(c: Context): Pair<Int, Long?> {
+        if (Build.VERSION.SDK_INT < 30) return 0 to null
+        val since = System.currentTimeMillis() - 24 * 60 * 60_000L
+        val l = runCatching {
+            c.getSystemService(android.app.ActivityManager::class.java).getHistoricalProcessExitReasons(c.packageName, 0, 0)
+                .filter { it.timestamp >= since && it.reason == android.app.ApplicationExitInfo.REASON_LOW_MEMORY }
+        }.getOrDefault(emptyList())
+        return l.size to l.maxOfOrNull { it.timestamp }
     }
 
     fun run(c: Context, why: String) {
@@ -50,7 +65,7 @@ object SelfCheck {
             val iss = issues(app)
             Log.i("YT-Check", "$why: ${if (iss.isEmpty()) "ok" else iss.joinToString()}")
             // Notify only about what worked before and is now lost, or a block by Android. A fresh setup has the guide.
-            val notifyFor = iss.filter { it == Issue.BLOCKED || prefs(app).getBoolean("had_switcher", false) }
+            val notifyFor = iss.filter { it != Issue.BATTERY }.filter { it == Issue.BLOCKED || prefs(app).getBoolean("had_switcher", false) }
             val key = notifyFor.joinToString()
             if (notifyFor.isEmpty()) {
                 app.getSystemService(NotificationManager::class.java)?.cancel(NOTIF)

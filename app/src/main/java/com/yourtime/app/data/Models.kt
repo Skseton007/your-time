@@ -66,6 +66,8 @@ data class AppSettings(
     /** Payment list changes (lower-case packages): added by the user / built-in ones the user removed. */
     val payExtra: Set<String> = emptySet(),
     val payRemoved: Set<String> = emptySet(),
+    /** Reels per app and day; after that the app is Blocked until the daily reset. 0 = no limit. */
+    val dailyLimit: Int = 0,
 )
 
 data class AppData(
@@ -101,6 +103,7 @@ data class AppData(
             put("countdownSec", settings.countdownSec)
             put("payExtra", JSONArray(settings.payExtra.toList()))
             put("payRemoved", JSONArray(settings.payRemoved.toList()))
+            put("dailyLimit", settings.dailyLimit)
             put("prevModes",JSONObject().also { o -> settings.prevModes.forEach { (p, m) -> o.put(p, m) } })
         })
         put("apps", JSONArray().also { a ->
@@ -167,6 +170,7 @@ data class AppData(
                 countdownSec = sj.optInt("countdownSec", d.countdownSec).coerceIn(5, 3600),
                 payExtra = sj.optJSONArray("payExtra")?.let { a -> (0 until a.length()).map { a.optString(it).lowercase() }.filter { it.isNotBlank() }.toSet() } ?: emptySet(),
                 payRemoved = sj.optJSONArray("payRemoved")?.let { a -> (0 until a.length()).map { a.optString(it).lowercase() }.filter { it.isNotBlank() }.toSet() } ?: emptySet(),
+                dailyLimit = sj.optInt("dailyLimit", 0).coerceIn(0, 100000),
                 prevModes = sj.optJSONObject("prevModes")?.let { o -> o.keys().asSequence().associateWith { o.optString(it) } } ?: emptyMap(),
             )
             fun arr(k: String) = j.optJSONArray(k) ?: JSONArray()

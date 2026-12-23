@@ -46,11 +46,10 @@ import kotlinx.coroutines.launch
  * the chosen apps is in front. Everywhere else - Home, Recents, app lock, notification shade, every payment app - it
  * is out of the list, so payment apps never see it. GuardService takes itself out the moment the chosen app is left.
  *
- * Battery (0.6.0): it looks ONLY while the phone is unlocked with the screen on AND protection is on with at least one
- * chosen app; otherwise it is fully asleep (no timer at all, woken only by unlock / protection / app-list changes).
- * While looking, one tick = one in-memory usage query; the heavier on/off decision runs only when something changed
- * (new front app, hold ending, list changed) or every few seconds as a safety net. Fast ticks (400 ms) only for a
- * short while after unlock or an app change, then 1 s. No wake locks, no alarms.
+ * Battery (0.7.0): no more constant looking. Android calls us when a chosen (or payment) app comes to the front or
+ * leaves it ([FrontWatch]); only then a short burst of usage queries confirms it. Between those moments there is one
+ * safety look every [SAFETY_MS] while the phone is unlocked, and nothing at all when it is locked, protection is off or
+ * no app is chosen. If the phone does not offer the callback, the 0.6.0 polling is used. No wake locks.
  */
 class KeeperService : Service() {
     private val main = Handler(Looper.getMainLooper())
@@ -63,12 +62,48 @@ class KeeperService : Service() {
     private var polling = false
     private var hotUntil = 0L              // uptime: fast ticks until then
     private var lastEval = 0L              // uptime of the last full decision
+    private var burstUntil = 0L            // uptime: confirm a front change with quick looks until then
+    private var lastOn = 0L                // uptime of the last switch-on
+    private var rebinds = 0                // repairs tried for the current visit
+    @Volatile private var targetUids: Set<Int> = emptySet()    // chosen apps
+    @Volatile private var paymentUids: Set<Int> = emptySet()   // installed payment apps
+    private val watch by lazy { FrontWatch(this, ::onFrontCallback) }
     private var um: UsageStatsManager? = null
     private var dataJob: Job? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private val observer = object : ContentObserver(main) {
         override fun onChange(selfChange: Boolean) { evaluate("list changed") }
+    }
+
+    /** From Android (binder thread): an app's process came to the top or left it. */
+    private fun onFrontCallback(uid: Int, front: Boolean) {
+        if (front && uid in paymentUids) {
+            // Step aside at once, before the payment app's own check. The hold ends by itself if it did not really open.
+            if (PaymentGuard.isListed(this)) PaymentGuard.turnOff(this, "payment app opening", holdMs = 2_500)
+            main.post { burst() }
+        } else if (uid in targetUids) main.post { burst() }
+    }
+
+    private fun refreshUids() {
+        val d = Repo.data.value
+        fun uid(p: String) = runCatching { packageManager.getPackageUid(p, 0) }.getOrNull()
+        targetUids = d.apps.mapNotNull { uid(it.pkg) }.toSet()
+        paymentUids = runCatching {
+            packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+                .map { it.activityInfo.packageName }.distinct().filter { PaymentGuard.isPayment(it) }.mapNotNull { uid(it) }.toSet()
+        }.getOrDefault(emptySet()) - targetUids
+    }
+
+    private val packages = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) = refreshUids()
+    }
+
+    /** Something changed: look quickly for a moment, until the usage events confirm which app is in front. */
+    private fun burst() {
+        if (!polling) { kick(); return }
+        burstUntil = SystemClock.uptimeMillis() + BURST_MS
+        main.removeCallbacks(tick); main.post(tick)
     }
 
     private val screen = object : BroadcastReceiver() {
@@ -87,7 +122,7 @@ class KeeperService : Service() {
     /** Wake up if there is something to do: look now when unlocked, else wait for the unlock (screen on only). */
     fun kick() {
         if (!needed()) return
-        if (unlocked()) startPolling()
+        if (unlocked()) { if (polling) { main.removeCallbacks(tick); main.post(tick) } else startPolling() }
         else if (getSystemService(PowerManager::class.java).isInteractive) { main.removeCallbacks(unlockWatch); main.post(unlockWatch) }
     }
 
@@ -135,11 +170,19 @@ class KeeperService : Service() {
             ContextCompat.registerReceiver(this, screen, IntentFilter().apply {
                 addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_USER_PRESENT)
             }, ContextCompat.RECEIVER_NOT_EXPORTED)
+            ContextCompat.registerReceiver(this, packages, IntentFilter().apply {
+                addAction(Intent.ACTION_PACKAGE_ADDED); addAction(Intent.ACTION_PACKAGE_REMOVED); addDataScheme("package")
+            }, ContextCompat.RECEIVER_NOT_EXPORTED)
+            watch.start()
+            scope.launch {
+                Repo.data.map { Triple(it.apps.map { a -> a.pkg }, it.settings.payExtra, it.settings.payRemoved) }
+                    .distinctUntilChanged().collect { refreshUids() }
+            }
             // Protection switched on/off or apps added/removed: wake up or go fully to sleep (no idle timer).
             dataJob = scope.launch {
                 Repo.data.map { it.settings.master && it.apps.isNotEmpty() }.distinctUntilChanged().collect { on ->
-                    if (on) kick()
-                    else { stopPolling(); evaluate("nothing to guard") }
+                    if (on) { ReviveAlarm.schedule(this@KeeperService); kick() }
+                    else { ReviveAlarm.cancel(this@KeeperService); stopPolling(); evaluate("nothing to guard") }
                 }
             }
         }
@@ -150,7 +193,9 @@ class KeeperService : Service() {
 
     private fun startPolling() {
         hotUntil = SystemClock.uptimeMillis() + HOT_MS
-        if (polling || !needed()) return
+        burstUntil = SystemClock.uptimeMillis() + BURST_MS
+        if (!needed()) return
+        if (polling) { main.removeCallbacks(tick); main.post(tick); return }     // awake already: look now
         main.removeCallbacks(unlockWatch)
         polling = true
         lastEval = 0
@@ -173,6 +218,12 @@ class KeeperService : Service() {
             // Full decision only when needed: new front app, a hold that is about to end, or a periodic safety check.
             val wall = System.currentTimeMillis()
             if (changed || wall < PaymentGuard.heldUntil + POLL_MS * 2 || now - lastEval >= EVAL_MS) evaluate(null)
+            if (watch.active) {
+                // Confirmed: a last look shortly after is enough. Otherwise keep looking until the burst is over.
+                if (changed) burstUntil = minOf(burstUntil, now + SETTLE_MS)
+                main.postDelayed(this, if (now < burstUntil) BURST_POLL_MS else SAFETY_MS)
+                return
+            }
             // Fast where a chosen app is usually opened from (Home / Recents) and right after a change; slow while
             // you stay in another app (a direct jump from there into a chosen app is seen within CALM_POLL_MS).
             val fast = now < hotUntil || front == null || front in launchers
@@ -184,7 +235,8 @@ class KeeperService : Service() {
     private fun readEvents(): Boolean {
         val um = um ?: getSystemService(UsageStatsManager::class.java)?.also { um = it } ?: return false
         val now = System.currentTimeMillis()
-        val from = if (cursor == 0L) now - 60 * 60_000L else cursor - 2_000   // overlap: events can arrive a bit late
+        // First look after a (re)start: far enough back to find an app that has been open for hours.
+        val from = if (cursor == 0L) now - 12 * 60 * 60_000L else cursor - 2_000   // overlap: events can arrive a bit late
         val events = runCatching { um.queryEvents(from, now) }.getOrNull() ?: return false
         val e = UsageEvents.Event()
         var changed = false
@@ -193,6 +245,7 @@ class KeeperService : Service() {
             if (e.eventType != UsageEvents.Event.ACTIVITY_RESUMED) continue
             if (e.timeStamp < lastTs || (e.timeStamp == lastTs && e.packageName == front)) continue
             lastTs = e.timeStamp
+            if (e.packageName != front) rebinds = 0
             changed = true                 // also a newer resume of the same app (matters after a hold)
             front = e.packageName; frontAt = e.timeStamp; currentFront = front
             GuardService.sawFront(front, ime)
@@ -212,25 +265,44 @@ class KeeperService : Service() {
             !PaymentGuard.isPayment(f) && d.apps.any { it.pkg == f }
         // GuardService just switched itself off (payment app opening, tap in the notification shade...) while the usage
         // events may still show the old app in front: wait for a newer "came to the front" event.
-        if (want && frontAt <= PaymentGuard.heldAt && System.currentTimeMillis() < PaymentGuard.heldUntil) want = false
+        val left = PaymentGuard.heldUntil - System.currentTimeMillis()
+        if (want && frontAt <= PaymentGuard.heldAt && left > 0) {
+            want = false
+            main.removeCallbacks(recheck); main.postDelayed(recheck, left + 50)    // still the same app then? back on
+        }
         val listed = PaymentGuard.isListed(this)
         if (want && !listed) {
-            if (PaymentGuard.turnOn(this, "front: $f")) { main.removeCallbacks(startCheck); main.postDelayed(startCheck, 3_000) }
+            if (PaymentGuard.turnOn(this, "front: $f")) { lastOn = SystemClock.uptimeMillis(); main.removeCallbacks(startCheck); main.postDelayed(startCheck, 3_000) }
+        }
+        else if (want && GuardService.instance == null && SystemClock.uptimeMillis() - lastOn > 4_000 && rebinds < 2) {
+            main.removeCallbacks(startCheck); main.postDelayed(startCheck, 1_500)      // listed but dead
         }
         else if (!want && listed) PaymentGuard.turnOff(this, why ?: "front: ${f ?: "none"}")
     }
 
-    /** 3 s after switching on in a chosen app: did Android really start the service? (Advanced Protection etc.) */
-    private val startCheck = Runnable {
+    private val recheck = Runnable { if (polling) { readEvents(); evaluate(null) } }
+
+    /**
+     * 3 s after switching on in a chosen app: did Android really start the service? If not (it can stay "in the list but
+     * not running" after a crash or kill), take our entry out and put it back, twice at most per visit.
+     */
+    private val startCheck: Runnable = Runnable {
         val f = front
-        if (f != null && Repo.data.value.apps.any { it.pkg == f } && PaymentGuard.isListed(this))
-            SelfCheck.onSwitchOnResult(this, GuardService.instance != null)
+        if (f == null || Repo.data.value.apps.none { it.pkg == f } || !PaymentGuard.isListed(this)) return@Runnable
+        val up = GuardService.instance != null
+        if (!up && rebinds < 2) {
+            rebinds++
+            PaymentGuard.turnOff(this, "not running, trying again")
+            evaluate(null)
+        } else SelfCheck.onSwitchOnResult(this, up)
     }
 
     override fun onDestroy() {
         running = false
         if (instance === this) instance = null
         stopPolling()
+        watch.stop()
+        runCatching { unregisterReceiver(packages) }
         dataJob?.cancel()
         scope.cancel()
         main.removeCallbacksAndMessages(null)
@@ -241,6 +313,10 @@ class KeeperService : Service() {
 
     companion object {
         const val CHANNEL = "keeper"
+        private const val BURST_MS = 3_000L       // after a callback / unlock: how long to look for the confirming event
+        private const val BURST_POLL_MS = 150L
+        private const val SETTLE_MS = 400L
+        private const val SAFETY_MS = 30_000L     // unlocked, nothing happening: one look in case a callback was lost
         private const val POLL_MS = 400L          // fast ticks: right after unlock or an app change
         private const val CALM_POLL_MS = 2_000L   // staying in another (not chosen) app after HOT_MS
         private const val HOT_MS = 10_000L
@@ -248,6 +324,8 @@ class KeeperService : Service() {
         private const val UNLOCK_CHECK_MS = 1_000L // lock screen showing: is the phone unlocked yet? (no usage query)
         @Volatile var running = false
         @Volatile private var instance: KeeperService? = null
+        /** Android tells us about front apps (true) or we have to poll (false). */
+        val eventDriven get() = instance?.watch?.active == true
         /** Last app that came to the front, as the switcher sees it (debug panel). */
         @Volatile var currentFront: String? = null
 

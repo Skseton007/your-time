@@ -50,6 +50,9 @@ object Repo {
         runCatching {
             val raw = runBlocking { a.store.data.first()[KEY] }
             loadedOk = raw == null
+            // Unreadable data would be overwritten by the next save: keep a copy first.
+            if (raw != null && runCatching { AppData.fromJson(JSONObject(raw)) }.isFailure)
+                java.io.File(a.filesDir, "data-unreadable.json").writeText(raw)
             if (raw != null) AppData.fromJson(JSONObject(raw)).let { d ->
                 // The old "Your Time test screen" entry is gone for good: drop it from saved data.
                 // Apps that followed "Global" now carry that mode themselves (no Global option any more).
@@ -129,9 +132,13 @@ object Repo {
 
     fun effectiveMode(rule: AppRule, d: AppData = data.value): ReelMode {
         if (!d.settings.master) return ReelMode.UNRESTRICTED
-        if (d.settings.focusActive || scheduleActive(d)) return ReelMode.BLOCKED
+        if (d.settings.focusActive || scheduleActive(d) || dailyLimitReached(rule.pkg, d)) return ReelMode.BLOCKED
         return rule.mode ?: d.settings.globalMode
     }
+
+    /** This app used up its reels for today. */
+    fun dailyLimitReached(pkg: String, d: AppData = data.value): Boolean =
+        d.settings.dailyLimit > 0 && (d.stats[dayKey(d = d)]?.get(pkg) ?: 0) >= d.settings.dailyLimit
 
     // ---------------------------------------------------------------- 30-second rule
 
@@ -166,6 +173,8 @@ object Repo {
         "FILTER_OFF" -> d.copy(apps = d.apps.map { if (it.pkg == p.key) it.copy(keywordFilter = false) else it })
         "REMOVE_KEYWORD" -> d.copy(keywords = d.keywords.filter { it.id != p.key })
         "SCHED_OFF" -> d.copy(schedules = d.schedules.map { if (it.id == p.key) it.copy(enabled = false) else it })
+        "DAILY_LIMIT" -> d.copy(settings = d.settings.copy(dailyLimit = p.value.toIntOrNull() ?: 0))
+        "PAY_ADD" -> d.copy(settings = withPayment(d.settings, p.key, true))
         "REMOVE_SCHED" -> d.copy(schedules = d.schedules.filter { it.id != p.key })
         else -> d
     }
@@ -288,10 +297,24 @@ object Repo {
     fun setDevMode(v: Boolean) = settings { it.copy(devMode = v) }
 
     /** Payment & bank app list: [on] = Your Time always stays off while this app is open. */
-    fun setPayment(pkg: String, on: Boolean) = settings {
+    fun setPayment(pkg: String, on: Boolean) {
+        // A chosen app on the payment list is not limited any more: that is a relaxation, so it waits like the others.
+        if (on && data.value.settings.master && data.value.apps.any { it.pkg.equals(pkg, true) }) addPending("PAY_ADD", pkg.lowercase())
+        else settings { withPayment(it, pkg, on) }
+    }
+
+    /** Lower (or first) limit: at once. Higher or none: after the countdown. */
+    fun setDailyLimit(n: Int) {
+        val old = data.value.settings.dailyLimit
+        mutate { d -> d.copy(pending = d.pending.filter { it.kind != "DAILY_LIMIT" }) }
+        if (old != 0 && (n == 0 || n > old)) addPending("DAILY_LIMIT", value = n.toString())
+        else settings { it.copy(dailyLimit = n) }
+    }
+
+    private fun withPayment(it: AppSettings, pkg: String, on: Boolean): AppSettings {
         val p = pkg.lowercase()
         val builtIn = com.yourtime.app.service.PaymentGuard.isBuiltInPayment(p)
-        it.copy(
+        return it.copy(
             payExtra = if (on && !builtIn) it.payExtra + p else it.payExtra - p,
             payRemoved = if (!on && builtIn) it.payRemoved + p else it.payRemoved - p,
         )
