@@ -17,6 +17,8 @@ android {
         applicationId = "com.yourtime.app"
         minSdk = 28
         targetSdk = 34
+        // New release: raise both numbers, then upload the APK twice to GitHub Releases, as YourTime-<version>.apk
+        // and as YourTime.apk (the download button in README.md always opens that name).
         versionCode = 21
         versionName = "0.7.3"
     }
