@@ -15,7 +15,7 @@
   <img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white">
   <img alt="Offline" src="https://img.shields.io/badge/internet-not%20used-blue">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.7.1-orange">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.7.2-orange">
 </p>
 
 ---
@@ -325,8 +325,8 @@ app/src/main/
 │   │   ├── PaymentGuard.kt        # payment / bank app handling
 │   │   ├── SelfCheck.kt           # permission check + attention card
 │   │   ├── FrontWatch.kt          # Android's "app came to the front" callback
-│   │   ├── ReviveAlarm.kt         # non-waking 60 s alarm: restart after the phone killed the app
-│   │   ├── WatchdogJob.kt         # 15-min restart job
+│   │   ├── ReviveAlarm.kt         # non-waking alarm: restart after the phone killed the app
+│   │   ├── WatchdogJob.kt         # hourly restart job
 │   │   ├── ComponentGuard.kt      # hides the service while protection is off
 │   │   ├── BootReceiver.kt        # start after reboot
 │   │   ├── FocusTileService.kt    # Quick Settings tile
@@ -423,7 +423,7 @@ Yes, but with a countdown (30 s by default). That's on purpose. You can lower it
 **Does it drain the battery?**
 In switcher mode it is fully off outside your chosen apps. The switcher sleeps with the screen off, on
 the lock screen and while protection is off. While you use other apps it does not poll: Android tells it when a
-chosen app opens (one safety look every 30 seconds; phones without that callback fall back to light polling).
+chosen app opens (one safety look a minute; phones without that callback fall back to light polling).
 No wake locks, no network, and its one recovery alarm never wakes the phone.
 
 **Does it need root?**

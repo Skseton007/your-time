@@ -191,6 +191,7 @@ class GuardService : AccessibilityService() {
             if (active || instance !== this@GuardService || ++probes > (if (PaymentGuard.switcher(this@GuardService)) 60 else 8)) return
             val rp = rootInActiveWindow?.packageName?.toString()
             if (rp != null && Repo.data.value.apps.any { it.pkg == rp }) onWindow(rp, null)
+            else if (rp != "com.android.systemui") coveredApp()?.let { enter(it) }
             if (!active) h.postDelayed(this, if (probes < 8) 700 else 2_000)
         }
     }
@@ -255,6 +256,32 @@ class GuardService : AccessibilityService() {
         serviceInfo = i
     }
 
+    // ------------------------------------------------------------------ which window is the chosen app's?
+
+    /**
+     * The chosen app's own window. The "active window" is not enough: vivo's security centre puts a floating window over
+     * the next app after a payment app was open, and then that one is the active window although the app is in front.
+     */
+    private fun appRoot(p: String): AccessibilityNodeInfo? {
+        rootInActiveWindow?.let { if (it.packageName?.toString() == p) return it }
+        return runCatching {
+            windows.firstNotNullOfOrNull { w ->
+                if (w.type != android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION) null
+                else w.root?.takeIf { it.packageName?.toString() == p }
+            }
+        }.getOrNull()
+    }
+
+    /** Only covered by a floating window: the app is still in front (usage events) and its window is still on screen. */
+    private fun stillFront(p: String): Boolean {
+        val f = KeeperService.freshFront()
+        return f == p && appRoot(p) != null
+    }
+
+    /** A chosen app that is in front although another window is the active one. */
+    private fun coveredApp(): String? =
+        KeeperService.freshFront()?.takeIf { f -> Repo.data.value.apps.any { it.pkg == f } && appRoot(f) != null }
+
     // ------------------------------------------------------------------ events
 
     override fun onAccessibilityEvent(e: AccessibilityEvent) {
@@ -272,7 +299,7 @@ class GuardService : AccessibilityService() {
         // Something else (quick settings, notification shade, another app) came to the front: take every overlay away.
         if (active && p != pkg && p !in imePkgs && e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             val front = rootInActiveWindow?.packageName?.toString()
-            if (front != pkg) ov.hideAll()
+            if (front != pkg && (front == "com.android.systemui" || !stillFront(pkg!!))) ov.hideAll()
         }
         if (active && e.eventType == AccessibilityEvent.TYPE_VIEW_CLICKED && p == "com.android.systemui") {
             deactivate(); switchOff("tap in notification shade"); return
@@ -364,8 +391,10 @@ class GuardService : AccessibilityService() {
         if (active && pkg != null && p != pkg) {
             val ap = rootInActiveWindow?.packageName?.toString()
             if (ap == null || ap == pkg) return
+            if (d.apps.none { it.pkg == p } && stillFront(pkg!!)) return
         }
         if (d.apps.any { it.pkg == p }) { enter(p); return }
+        if (!active) coveredApp()?.let { enter(it); return }     // switched on underneath a floating window
         if (active) deactivate()
         // Left the chosen app (Home, Recents, another app): out of Android's list now. Only when that app is
         // really the active window, so a floating bubble never switches us off.
@@ -450,9 +479,11 @@ class GuardService : AccessibilityService() {
         val d = Repo.data.value
         if (!d.settings.master) { deactivate(); return }
         val rule = d.apps.firstOrNull { it.pkg == p } ?: run { deactivate(); return }
-        val root = rootInActiveWindow ?: return
-        val rp = root.packageName?.toString()
-        if (rp != p) {
+        val top = rootInActiveWindow
+        val rp = top?.packageName?.toString()
+        val root = if (rp == p) top else if (rp != "com.android.systemui" && stillFront(p)) appRoot(p) else null
+        if (root == null) {
+            if (rp == null) return
             // The chosen app is not in front: nothing of ours may stay on screen.
             ov.hideAll()
             // Quick settings / keyboard only cover it for a moment, anything else means we left the app.

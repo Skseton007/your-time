@@ -15,16 +15,26 @@ import android.os.SystemClock
  * when the phone is awake again. Only works on time when battery use is unrestricted (SelfCheck.Issue.BATTERY).
  */
 class ReviveAlarm : BroadcastReceiver() {
-    override fun onReceive(c: Context, i: Intent) { KeeperService.startKeepOn(c) }
+    override fun onReceive(c: Context, i: Intent) {
+        KeeperService.startKeepOn(c)
+        schedule(c)
+    }
 
     companion object {
-        private const val PERIOD_MS = 60_000L
+        private const val PERIOD_MS = 10 * 60_000L
+        private const val SOON_MS = 60_000L
 
-        fun schedule(c: Context) {
+        /** Normal pace. */
+        fun schedule(c: Context) = set(c, PERIOD_MS)
+
+        /** The screen just went on or off, when kills happen: be back about a minute later. */
+        fun soon(c: Context) = set(c, SOON_MS)
+
+        private fun set(c: Context, inMs: Long) {
             val am = c.getSystemService(AlarmManager::class.java) ?: return
             val pi = PendingIntent.getBroadcast(c, 4614, Intent(c, ReviveAlarm::class.java),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-            runCatching { am.setRepeating(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + PERIOD_MS, PERIOD_MS, pi) }
+            runCatching { am.set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + inMs, pi) }
         }
 
         fun cancel(c: Context) {

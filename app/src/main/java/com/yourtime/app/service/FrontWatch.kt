@@ -10,6 +10,7 @@ import java.lang.reflect.Proxy
  *
  * Uses ActivityManager.addOnUidImportanceListener: a system API, reached by reflection, that only needs the Usage access
  * the switcher already has. If a phone does not offer it, [start] returns false and KeeperService polls as before.
+ * Do NOT use the overload with a uid list: on the vivo (Android 16) it registers without an error but calls get lost.
  * The callback only says "this app's process is (not) on top"; KeeperService confirms with the usage events.
  */
 class FrontWatch(private val ctx: Context, private val onChange: (uid: Int, front: Boolean) -> Unit) {

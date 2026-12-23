@@ -44,3 +44,19 @@ YouTube (disabled on the phone). Lock/unlock with the new code. Recovery after a
 - Final build: 12 fast Instagram <-> payment switches (0.3 / 0.8 / 1.5 s): Instagram on within 1.2 s 12/12, on inside a
   payment app 0/12, no Accessibility settings screen opened.
 - Once a vivo security screen (`com.vivo.safecenter`) showed over Paytm for Business; not reproduced, text not read. Your Time was off.
+
+## Owner: "still not there in Instagram" -> fixed (0.7.2, 2026-12-23)
+- Reproduced: service ON, but no counter on the Reels tab for 4 s in 6/6 tries, about 12 s in another. Earlier tests had only checked the
+  list, not the screen.
+- Seen in a logging build: `com.vivo.safecenter` floating window after PhonePe / Paytm -> "left to com.vivo.safecenter" -> OFF for 2.5 s,
+  repeatedly. The 6/6 case itself was not caught in a log; the same floating window is the likely cause.
+- Fix: follow the chosen app's own window (see CLAUDE.md). The real floating window did not come back during the re-tests, so it was
+  simulated in a test build (active window always "safecenter"): counter 15/15, leaving still switches off.
+- Final build (versionCode 20): Instagram counter 18/18 within 1.1 s (Home, 5 payment apps, after 12 s in Calculator), Muka 2/2, on inside
+  payment apps 0/10.
+- Background CPU, final build: Home 8.5 ms / 45 s (0.6.0: 310 ms / 90 s), 3 ordinary app switches 10 ms, screen off 5 ms / 30 s.
+  At the rate Android itself booked (0.369 mAh for 25.3 s CPU) that is roughly 0.005 % of the battery per day: an estimate, not a measurement
+  on battery.
+- Phone, not Your Time: on battery 10:04-15:11 the phone lost 662 mAh, 311 of them with the screen off (51 min). Top users super.money 35.9,
+  launcher 32.0 mAh. The Wi-Fi hotspot is on (ap0 tethered, 1 client; last start in the log 2026-12-21 19:20). Left as it is.
+- Still open: a day on battery, lock/unlock, a real vivo kill with the exemption, YouTube (disabled on the phone).

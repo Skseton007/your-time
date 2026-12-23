@@ -111,11 +111,11 @@ class KeeperService : Service() {
     private val screen = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
             when (i.action) {
-                Intent.ACTION_SCREEN_OFF -> { stopPolling(); front = null; evaluate("screen off"); Repo.flush() }
+                Intent.ACTION_SCREEN_OFF -> { ReviveAlarm.soon(c); stopPolling(); front = null; evaluate("screen off"); Repo.flush() }
                 // Screen on behind the lock screen: nothing can be opened yet, wait for the unlock. vivo freezes the
                 // app while locked and can drop ACTION_USER_PRESENT, so a light 1 s check runs ONLY while the lock
                 // screen is showing (no usage query) and starts the real look the moment the phone is unlocked.
-                Intent.ACTION_SCREEN_ON -> kick()
+                Intent.ACTION_SCREEN_ON -> { ReviveAlarm.soon(c); main.removeCallbacks(alive); main.postDelayed(alive, ALIVE_MS); kick() }
                 else -> startPolling()          // unlocked
             }
         }
@@ -284,6 +284,9 @@ class KeeperService : Service() {
         else if (!want && listed) PaymentGuard.turnOff(this, why ?: "front: ${f ?: "none"}")
     }
 
+    /** Survived the first minute after screen-on (vivo's favourite moment to kill): the alarm can go back to its slow pace. */
+    private val alive = Runnable { if (needed()) ReviveAlarm.schedule(this) }
+
     private val recheck = Runnable { if (polling) { readEvents(); evaluate(null) } }
 
     /**
@@ -321,7 +324,8 @@ class KeeperService : Service() {
         private const val BURST_MS = 3_000L       // after a callback / unlock: how long to look for the confirming event
         private const val BURST_POLL_MS = 150L
         private const val SETTLE_MS = 400L
-        private const val SAFETY_MS = 30_000L     // unlocked, nothing happening: one look in case a callback was lost
+        private const val SAFETY_MS = 60_000L     // unlocked, nothing happening: one look in case a callback was lost
+        private const val ALIVE_MS = 40_000L
         private const val POLL_MS = 400L          // fast ticks: right after unlock or an app change
         private const val CALM_POLL_MS = 2_000L   // staying in another (not chosen) app after HOT_MS
         private const val HOT_MS = 10_000L
@@ -329,6 +333,16 @@ class KeeperService : Service() {
         private const val UNLOCK_CHECK_MS = 1_000L // lock screen showing: is the phone unlocked yet? (no usage query)
         @Volatile var running = false
         @Volatile private var instance: KeeperService? = null
+        /**
+         * The app really in front right now, from the usage events (main thread only). Floating windows (vivo's payment
+         * check, bubbles) never show up here, so it tells "covered for a moment" from "left". Null = not known.
+         */
+        fun freshFront(): String? {
+            val k = instance ?: return null
+            if (k.readEvents()) k.main.post { k.evaluate(null) }
+            return k.front
+        }
+
         /** Android tells us about front apps (true) or we have to poll (false). */
         val eventDriven get() = instance?.watch?.active == true
         /** Last app that came to the front, as the switcher sees it (debug panel). */
