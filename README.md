@@ -79,7 +79,7 @@ needed**, switch the accessibility service on again.
 <tr>
 <td align="center"><img src="docs/images/focus.webp" width="170" alt="Focus mode is on" /></td>
 <td align="center"><img src="docs/images/keywords.webp" width="170" alt="Adding a keyword" /></td>
-<td align="center"><img src="docs/images/schedule.webp" width="170" alt="Schedules for study time and sleep" /></td>
+<td align="center"><img src="docs/images/schedule.webp" width="170" alt="Daily limit, and schedules for study time and sleep" /></td>
 <td align="center"><img src="docs/images/stats.webp" width="170" alt="Reels per day in the last week" /></td>
 </tr>
 <tr>

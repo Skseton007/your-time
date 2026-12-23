@@ -8,7 +8,7 @@ Back to the [README](../README.md).
 flowchart LR
     A[App in front changes] --> K{KeeperService<br/>chosen app?}
     K -- yes --> ON[Add GuardService to<br/>enabled accessibility services]
-    K -- no / payment app --> OFF[Stay off]
+    K -- no --> OFF[Stay off]
     ON --> G[GuardService reads<br/>accessibility events]
     G --> S[Snapshot: capped<br/>copy of the screen]
     S --> R{Rules.kt + rules.json<br/>or generic detection}
@@ -61,7 +61,7 @@ app/src/main/
 │   │   ├── GuardService.kt        # the accessibility engine
 │   │   ├── KeeperService.kt       # the switcher (on only in chosen apps)
 │   │   ├── Overlays.kt            # covers, counter, banners, dialogs
-│   │   ├── PaymentGuard.kt        # payment / bank app handling
+│   │   ├── PaymentGuard.kt        # when to stay switched off
 │   │   ├── SelfCheck.kt           # permission check + attention card
 │   │   ├── FrontWatch.kt          # Android's "app came to the front" callback
 │   │   ├── ReviveAlarm.kt         # non-waking alarm: restart after the phone killed the app
