@@ -58,7 +58,7 @@ Owner phone: vivo V2426, Android 16, 1080x2400. Release build is installed (not 
 - Verify fixes on the real phone over USB. Never change the phone's system/security settings.
 
 ## GitHub (public, MIT)
-- Repo: https://github.com/Skseton007/your-time (branch `main`). `README.md` = full user + developer docs, `LICENSE` = MIT.
+- Repo: https://github.com/Skseton007/your-time (branch `main`). `README.md` = user guide (short, with pictures), `docs/DEVELOPERS.md` = developer docs, `docs/images/` = README pictures (webp 540x1200 from the A16L emulator with a demo feed; no personal data), `LICENSE` = MIT.
 - Published 2026-12-04 as a fresh history (one clean commit): the local `master` branch keeps the old history, which contains `docs/battery-before-2026-11-28.txt` (a full phone system dump). Never push `master`; work on `main`.
-- Never commit: `release.jks`, `keystore.properties`, `local.properties`, APKs, phone dumps (all in .gitignore). APKs go to GitHub Releases (`gh release create vX.Y.Z YourTime-X.Y.Z.apk`).
+- Never commit: `release.jks`, `keystore.properties`, `local.properties`, APKs, phone dumps (all in .gitignore). APKs go to GitHub Releases. Every release needs the same APK twice: `YourTime-X.Y.Z.apk` and `YourTime.apk` (the README's one-click button = `releases/latest/download/YourTime.apk`).
 - When a feature changes, update README.md too (Features / How to use).
