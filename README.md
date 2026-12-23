@@ -1,55 +1,56 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="120" alt="Your Time logo" />
+<img src="docs/images/icon.png" width="96" alt="Your Time logo" />
 
 # Your Time
 
 ### Take back the hours that Reels and Shorts steal.
 
-**A free Android app that blocks, counts or filters Reels and Shorts** in the apps you choose:
-Instagram, YouTube, Facebook or any other app. Messages, posts and long videos keep working.
-
-[![Download the APK](https://img.shields.io/badge/⬇_DOWNLOAD_APK-one_click-FF9A4D?style=for-the-badge&labelColor=1B1B1B)](https://github.com/Skseton007/your-time/releases/latest/download/YourTime.apk)
+<a href="https://github.com/Skseton007/your-time/releases/latest/download/YourTime.apk"><img src="docs/images/download.webp" width="520" alt="Download for Android: one tap, 3.7 MB, free, no account" /></a>
 
 [![Latest version](https://img.shields.io/github/v/release/Skseton007/your-time?label=latest&color=FF9A4D)](https://github.com/Skseton007/your-time/releases/latest)
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
 ![Offline](https://img.shields.io/badge/internet-not_used-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-3.7 MB · free · no account · no ads · works offline · English and हिन्दी
+**Your Time hides, counts or filters Reels and Shorts** in Instagram, YouTube and any other app you choose.<br>
+Messages, posts and long videos keep working.
 
-<!-- FILM -->
+### See how it works in 55 seconds
 
-<img src="docs/images/home.webp" width="190" alt="Home screen: protection, Focus mode and today's total" />&nbsp;
-<img src="docs/images/instagram-counter.webp" width="190" alt="The counter on top of Instagram Reels" />&nbsp;
-<img src="docs/images/youtube-blocked.webp" width="190" alt="YouTube with the Shorts shelf and the Shorts tab hidden" />&nbsp;
-<img src="docs/images/stats.webp" width="190" alt="Reels per day in the last week" />
+<a href="https://cdn.jsdelivr.net/gh/Skseton007/your-time@791f56b5a6/media/your-time-how-it-works.mp4"><img src="media/preview.webp" width="820" alt="Moving picture: downloading Your Time, the guide, choosing apps, blocking Shorts, counting reels, keywords, Focus mode and stats. Tap it for the full video." /></a>
+
+**[▶ Watch the full video with sound](https://cdn.jsdelivr.net/gh/Skseton007/your-time@791f56b5a6/media/your-time-how-it-works.mp4)**
 
 </div>
 
 ---
 
-## Contents
+## Start in 3 steps
 
-[What it does](#what-it-does) ·
-[Download and install](#download-and-install) ·
-[Set up](#set-up-about-3-minutes) ·
-[How to use it](#how-to-use-it) ·
-[All features](#all-features) ·
-[Where is what?](#where-is-what) ·
-[Payment apps](#payment-and-bank-apps) ·
-[Privacy](#privacy) ·
-[What's new](#whats-new-in-07) ·
-[Questions](#questions-and-answers) ·
-[Known limits](#known-limits) ·
-[For developers](#for-developers)
+<table>
+<tr><th width="33%">1. Download</th><th width="33%">2. Follow the guide</th><th width="33%">3. Choose your apps</th></tr>
+<tr>
+<td align="center"><img src="docs/images/home.webp" width="190" alt="Home screen of Your Time" /></td>
+<td align="center"><img src="docs/images/guide.webp" width="190" alt="The guide in the app" /></td>
+<td align="center"><img src="docs/images/apps.webp" width="190" alt="Apps screen with a mode for each app" /></td>
+</tr>
+<tr>
+<td>Tap <b><a href="https://github.com/Skseton007/your-time/releases/latest/download/YourTime.apk">YourTime.apk</a></b>, open the file and tap <b>Install</b>.</td>
+<td>Open Your Time. The guide shows each permission and ticks it off.</td>
+<td>Tap <b>Add app</b>, choose Instagram or YouTube, and pick a mode.</td>
+</tr>
+</table>
+
+If Android asks, allow **"Install unknown apps"** for your browser. Android asks this for every app that does not come from
+the Play Store. You need **Android 9 or newer**.
+
+**Updating?** Tap the same button and install over the old app. Your settings and stats stay. If Home then says **Setup
+needed**, switch the accessibility service on again.
 
 ---
 
-## What it does
-
-You open Instagram to answer one message, and 40 minutes later you are still swiping. Your Time takes away **only the
-endless part**. You choose the apps, and for each app one of three modes:
+## Pick a mode for each app
 
 <table>
 <tr><th width="33%">🚫 Blocked</th><th width="33%">🔢 Counter</th><th width="33%">✅ Unrestricted</th></tr>
@@ -65,38 +66,74 @@ endless part**. You choose the apps, and for each app one of three modes:
 </tr>
 </table>
 
-**And you cannot trick yourself.** Making a rule stricter works at once. Making it weaker waits 30 seconds, and you can
-cancel. That small pause is often enough to change your mind.
+**You cannot trick yourself.** A stricter rule works at once. A weaker rule waits 30 seconds, and you can cancel.
+
+> **Tip:** start with **Counter** for a few days to see your real number. Then move to **Blocked**.
 
 ---
 
-## Download and install
+## What else it can do
 
-1. On your phone, tap **[⬇ Download YourTime.apk](https://github.com/Skseton007/your-time/releases/latest/download/YourTime.apk)**.
-   The download of the newest version starts right away.
-2. Open the downloaded file and tap **Install**. If Android asks, allow **"Install unknown apps"** for your browser.
-   Android asks this for every app that does not come from the Play Store.
-3. Open **Your Time**. The setup guide starts by itself.
+<table>
+<tr><th width="25%">Focus mode</th><th width="25%">Keywords</th><th width="25%">Schedule</th><th width="25%">Stats</th></tr>
+<tr>
+<td align="center"><img src="docs/images/focus.webp" width="170" alt="Focus mode is on" /></td>
+<td align="center"><img src="docs/images/keywords.webp" width="170" alt="Adding a keyword" /></td>
+<td align="center"><img src="docs/images/schedule.webp" width="170" alt="Schedules for study time and sleep" /></td>
+<td align="center"><img src="docs/images/stats.webp" width="170" alt="Reels per day in the last week" /></td>
+</tr>
+<tr>
+<td>One switch blocks reels in every app.</td>
+<td>Hide reels about a topic, for example <code>gta</code>.</td>
+<td>Block by itself while you study or sleep.</td>
+<td>See how many reels you really watch.</td>
+</tr>
+</table>
 
-**You need:** Android 9 or newer. Tested with the real Instagram, YouTube, Muka and Edits apps on a vivo phone with
-Android 16.
-
-> **Updating?** Install the new file over the old one. Your settings and stats stay. On some phones an update switches the
-> accessibility service off. If Home says **Setup needed**, switch it on again.
-
----
-
-## Set up (about 3 minutes)
-
-The guide in the app shows every step and ticks it off when it is done.
-
-| Step | What you do | Why |
+| Feature | What it does | Where |
 |---|---|---|
-| **1. Accessibility** (needed) | Home → **Open Accessibility settings** → **Your Time** → ON | So the app can see that a reel is open |
-| **2. Overlay** (needed) | Home → **Allow overlay** → **Your Time** → ON | So it can hide a reel and show the counter |
-| **3. Notifications** | Tap **Allow** | So it can tell you if protection ever stops |
-| **4. Battery** | Set to **Unrestricted** and turn on **Autostart** if your phone has it | So the phone does not stop the app |
-| **5. Automatic mode** (best) | See below | Off everywhere, on only in your chosen apps |
+| **Focus mode** | Blocks reels everywhere, now. Also a button in Quick Settings | Home |
+| **Global mode** | One mode for all your apps in one tap | Home |
+| **Keywords** | Cover, skip or block reels and posts with a word in the title, caption or creator name | Keywords |
+| **Match log** | What your keywords caught in the last 7 days | Keywords |
+| **Schedule** | Blocks at fixed times, for example 22:00 to 07:00 | Settings → Schedule |
+| **Session limit** | After your number of reels: a warning, or the app closes for a 5 or 10 minute break | Settings → Limits |
+| **Daily limit** | After 20, 50, 100 or 200 reels in one app, reels there stay blocked until the next day | Settings → Limits |
+| **Safety countdown** | A weaker rule waits (30 seconds, at least 5) | Settings → Limits |
+| **Stats** | Reels per day, week and month, for each app | Stats |
+| **Your own character** | Your own Lottie or animated WebP instead of the little counter character | Settings → Character |
+| **Backup** | Everything in one file, for a new phone | Settings → Backup and restore |
+| **Light or dark, English or हिन्दी** | Change the look and the language | Settings → General |
+| **Guide** | 16 pages explain every feature | Settings → Help |
+
+It works in **any app**: Instagram, YouTube and Muka have their own rules, and in other apps Your Time finds the Reels /
+Shorts screen by itself.
+
+<details>
+<summary><b>More pictures</b></summary>
+<br>
+<div align="center">
+<img src="docs/images/youtube-blocked.webp" width="170" alt="YouTube with the Shorts row and the Shorts tab hidden" />&nbsp;
+<img src="docs/images/instagram-counter.webp" width="170" alt="The counter on top of Instagram Reels" />&nbsp;
+<img src="docs/images/keyword-cover.webp" width="170" alt="A reel hidden because of the word gta" />&nbsp;
+<img src="docs/images/countdown.webp" width="170" alt="Turning protection off waits 30 seconds" />
+<br><br>
+<img src="docs/images/settings.webp" width="170" alt="Settings: theme, language and limits" />&nbsp;
+<img src="docs/images/light.webp" width="170" alt="Light theme" />&nbsp;
+<img src="docs/images/hindi.webp" width="170" alt="The app in Hindi" />
+</div>
+</details>
+
+---
+
+## Permissions, and why
+
+| Permission | Why | Needed? |
+|---|---|:---:|
+| **Accessibility** | To see that a reel is open | Yes |
+| **Overlay** | To hide a reel and show the counter | Yes |
+| **Notifications** | To tell you if protection ever stops | Better |
+| **Battery: unrestricted** | So the phone does not stop the app | Better |
 
 <details>
 <summary><b>The Accessibility switch is grey?</b></summary>
@@ -142,78 +179,12 @@ the app switches itself. Android keeps this permission when you update, but remo
 
 ---
 
-## How to use it
-
-1. **Add your apps.** Apps tab → **Add app** → choose Instagram, YouTube or any other app.
-2. **Choose a mode** on the app's card. Tip: start with **Counter** for a few days to see your real number, then move to
-   **Blocked**.
-3. **Need to study, work or sleep?** Turn on **Focus mode** on Home. Reels are blocked in every app until you turn it off.
-4. **Tired of one topic?** Keywords tab → type a word, for example `gta` → choose what should happen.
-
-<div align="center">
-<img src="docs/images/focus.webp" width="190" alt="Focus mode is on" />&nbsp;
-<img src="docs/images/keywords.webp" width="190" alt="Adding a keyword" />&nbsp;
-<img src="docs/images/keyword-cover.webp" width="190" alt="A reel hidden because of the word gta" />&nbsp;
-<img src="docs/images/schedule.webp" width="190" alt="Schedules for study time and sleep" />
-</div>
-
----
-
-## All features
-
-| Feature | What it does for you |
-|---|---|
-| **Works in any app** | Instagram, YouTube and Muka have their own rules. In every other app Your Time finds the Reels / Shorts screen by itself. |
-| **Focus mode** | One switch blocks reels in every app. Also a button in your Quick Settings. |
-| **Schedules** | Blocks by itself at fixed times, for example 16:00 to 19:00 for study or 22:00 to 07:00 for sleep. |
-| **Global mode** | Sets one mode for all your apps in one tap. You can bring the old modes back. |
-| **Keywords** | Hides or skips reels and posts with a word in the title, caption or creator name. For each word: **Cover**, **Auto-swipe** or **Block**, in all apps or only some. |
-| **Match log** | Shows what your keywords caught in the last 7 days. |
-| **Session limit** | After your number of reels you get a warning, or the app closes and you take a 5 or 10 minute break. |
-| **Daily limit** | After 20, 50, 100 or 200 reels in one app, reels there stay blocked until the next day. |
-| **Safety countdown** | Every change that makes a rule weaker waits (30 seconds, at least 5). You can cancel. |
-| **Stats** | Reels per day, week and month, for each app. |
-| **Your own character** | Replace the little counter character with your own Lottie or animated WebP file (up to 500 KB). |
-| **Backup** | Saves apps, keywords, settings and stats in one file. Import it on a new phone. |
-| **Self-check** | If a permission is missing, Home shows a card with the one step that fixes it. |
-| **Light and dark, English and Hindi** | Choose in Settings. |
-| **Guide** | 16 animated pages explain the setup and every feature. |
-
-<div align="center">
-<img src="docs/images/countdown.webp" width="190" alt="Turning protection off waits 30 seconds" />&nbsp;
-<img src="docs/images/settings.webp" width="190" alt="Settings: theme, language and limits" />&nbsp;
-<img src="docs/images/light.webp" width="190" alt="Light theme" />&nbsp;
-<img src="docs/images/hindi.webp" width="190" alt="The app in Hindi" />
-</div>
-
-> **Auto-swipe** scrolls for you. To a platform this can look like a robot, so test it with a spare account first.
-
----
-
-## Where is what?
-
-| I want to… | Go to |
-|---|---|
-| Turn everything on or off | Home → **Protection** |
-| Block reels everywhere, now | Home → **Focus mode** |
-| Add an app or change its mode | **Apps** |
-| Hide a topic | **Keywords** |
-| See how much I watched | **Stats** |
-| Set limits, countdown and break | Settings → **Limits** |
-| Block at fixed times | Settings → **Schedule** |
-| Change the counter character | Settings → **Character** |
-| Add a payment or bank app | Settings → **Payment apps** |
-| Move to a new phone | Settings → **Backup and restore** |
-| See the guide again | Settings → Help → **Run the setup guide** |
-
----
-
 ## Payment and bank apps
 
 Many payment apps (super.money, PhonePe and others) do not open while an accessibility service is on. Your Time takes care
 of this:
 
-- **With automatic mode** (step 5 of the setup): Your Time is on only inside your chosen apps. When you leave them, it
+- **With automatic mode** (see [Permissions](#permissions-and-why)): Your Time is on only inside your chosen apps. When you leave them, it
   switches itself off, so payment apps never see it. Tested on a real phone: 28 payment app openings, 0 warnings.
 - **Without it:** Your Time switches itself off when a payment app opens, and shows a **turn back on** button.
 
@@ -249,33 +220,62 @@ All versions: [Releases](https://github.com/Skseton007/your-time/releases).
 
 ---
 
-## Questions and answers
+## Questions
 
-**Does it block normal videos or my messages?**
+<details>
+<summary><b>Does it block normal videos or my messages?</b></summary>
+<br>
+
 No. Only the Reels / Shorts tab, Shorts rows and the short video player. Keywords can also hide posts, if you want that.
+</details>
 
-**Can I turn it off quickly?**
+<details>
+<summary><b>Can I turn it off quickly?</b></summary>
+<br>
+
 Yes, after the countdown. You can make it shorter in Settings (at least 5 seconds).
+</details>
 
-**Does it use a lot of battery?**
+<details>
+<summary><b>Does it use a lot of battery?</b></summary>
+<br>
+
 No. In automatic mode it is off outside your chosen apps, and it does nothing while the screen is off.
+</details>
 
-**Does it need root?**
+<details>
+<summary><b>Does it need root?</b></summary>
+<br>
+
 No. Automatic mode needs one command from a computer, once.
+</details>
 
-**A reel is not blocked. What can I do?**
+<details>
+<summary><b>A reel is not blocked. What can I do?</b></summary>
+<br>
+
 Instagram and YouTube change their screens from time to time. Install the newest version. If it still happens, please open
 an [issue](https://github.com/Skseton007/your-time/issues) with the name and version of the app.
+</details>
 
----
-
-## Known limits
+<details>
+<summary><b>What are the known limits?</b></summary>
+<br>
 
 - A payment app that you open **directly from a link inside** a chosen app can still see Your Time for a moment. Opening it
   from Home, Recents or a notification is safe.
 - If you **force-stop** Your Time while a payment app is open, it comes back when you open it again or restart the phone.
 - **Advanced Protection** (Android 16) allows only verified accessibility tools. While it is on, Your Time stays off and
   tells you why.
+</details>
+
+---
+
+<div align="center">
+
+<a href="https://github.com/Skseton007/your-time/releases/latest/download/YourTime.apk"><img src="docs/images/download.webp" width="420" alt="Download for Android" /></a>
+
+</div>
 
 ---
 
@@ -292,12 +292,9 @@ cd your-time
 
 Ideas, bug reports and pull requests are welcome.
 
----
-
 ## License
-
 [MIT](LICENSE) © 2026 SK IBRAHIM HOSSAIN. Free to use, change and share. If Your Time gives you back some hours, pass it on.
 
 <sub>Instagram, YouTube and the other names belong to their owners. Your Time is an independent app and has no connection to
-them. The Instagram and YouTube pictures on this page are drawn examples with made-up videos; Your Time itself is the real
-app.</sub>
+them. The Instagram and YouTube pictures here and in the video are drawn examples with made-up videos; Your Time itself is the
+real app.</sub>
