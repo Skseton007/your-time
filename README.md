@@ -51,10 +51,19 @@ Instagram, YouTube, Facebook or any other app. Messages, posts and long videos k
 You open Instagram to answer one message, and 40 minutes later you are still swiping. Your Time takes away **only the
 endless part**. You choose the apps, and for each app one of three modes:
 
-| 🚫 Blocked | 🔢 Counter | ✅ Unrestricted |
-|:---:|:---:|:---:|
-| <img src="docs/images/instagram-blocked.webp" width="200" alt="Instagram with the Reels tab hidden" /> | <img src="docs/images/instagram-limit.webp" width="200" alt="Counter with the message Limit reached" /> | <img src="docs/images/apps.webp" width="200" alt="Apps screen with a mode for each app" /> |
-| The Reels / Shorts tab is hidden. Open a reel anyway and you are sent back. | Reels work, and a small character counts every one. At your limit you get a warning, or the app closes. | Nothing is touched. Reels are only counted quietly, so your daily total is honest. |
+<table>
+<tr><th width="33%">🚫 Blocked</th><th width="33%">🔢 Counter</th><th width="33%">✅ Unrestricted</th></tr>
+<tr>
+<td align="center"><img src="docs/images/instagram-blocked.webp" width="190" alt="Instagram with the Reels tab hidden" /></td>
+<td align="center"><img src="docs/images/instagram-limit.webp" width="190" alt="Counter with the message Limit reached" /></td>
+<td align="center"><img src="docs/images/apps.webp" width="190" alt="Apps screen with a mode for each app" /></td>
+</tr>
+<tr>
+<td>The Reels / Shorts tab is hidden. Open a reel anyway and you are sent back.</td>
+<td>Reels work, and a small character counts every one. At your limit you get a warning, or the app closes.</td>
+<td>Nothing is touched. Reels are only counted quietly, so your daily total is honest.</td>
+</tr>
+</table>
 
 **And you cannot trick yourself.** Making a rule stricter works at once. Making it weaker waits 30 seconds, and you can
 cancel. That small pause is often enough to change your mind.
