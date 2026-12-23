@@ -63,7 +63,6 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -302,7 +301,7 @@ private fun Reveal(visible: Boolean, enter: EnterTransition = fadeIn(), content:
 }
 
 @Composable
-private fun tickState(ms: Long): State<Int> = produceState(0, ms) { while (true) { delay(ms); value += 1 } }
+private fun tickState(ms: Long): State<Int> = produceWhileVisible(0, ms) { while (true) { delay(ms); value += 1 } }
 
 @Composable
 private fun pulse(): Float {

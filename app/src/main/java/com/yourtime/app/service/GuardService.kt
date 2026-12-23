@@ -93,7 +93,7 @@ class GuardService : AccessibilityService() {
         private const val IDLE_INTERVAL = 300L
         private const val COVER_INTERVAL = 60L
         private const val WATCHDOG_MS = 1_000L     // while a chosen app is open: re-check once a second even without events
-        private const val CALM_INTERVAL = 900L     // slower polling while the same reel just plays
+        private const val CALM_INTERVAL = 2_500L   // the same reel just plays; a scroll or tap ends the calm at once
         private const val HOLD_MS = 2_500L         // after switching ourselves off: KeeperService waits for a newer front app
     }
 
@@ -288,14 +288,13 @@ class GuardService : AccessibilityService() {
                     if (b.height() >= resources.displayMetrics.heightPixels * 0.4f) ov.shiftCovers(-dy)
                 }
                 lastMove = SystemClock.uptimeMillis()
-                if (ov.movingCount > 0 && interval > COVER_INTERVAL) {     // covers must follow from the first moment
-                    interval = COVER_INTERVAL
-                    h.removeCallbacks(scanRun); scanPending = false
-                }
+                // Covers must follow from the first moment; without covers a scroll only ends the calm (next reel).
+                hurry(if (ov.movingCount > 0) COVER_INTERVAL else IDLE_INTERVAL)
                 scheduleScan()
             }
             AccessibilityEvent.TYPE_VIEW_CLICKED -> if (active && p == pkg) {
                 clicked = true
+                hurry(IDLE_INTERVAL); scheduleScan()
                 markClickGuard(e)
                 runCatching {
                     e.source?.let { s ->
@@ -436,6 +435,13 @@ class GuardService : AccessibilityService() {
         scanPending = true
         val wait = maxOf(minDelay, lastScan + interval - SystemClock.uptimeMillis(), 0L)
         h.postDelayed(scanRun, wait)
+    }
+
+    /** Look sooner than planned: drops a waiting scan that was scheduled at a slower pace. */
+    private fun hurry(max: Long) {
+        if (interval <= max) return
+        interval = max
+        h.removeCallbacks(scanRun); scanPending = false
     }
 
     private fun scan() {

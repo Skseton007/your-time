@@ -428,7 +428,7 @@ private fun PaymentListDialog(onDismiss: () -> Unit) {
 @Composable
 private fun SwitcherDebug() {
     val ctx = LocalContext.current
-    val now by androidx.compose.runtime.produceState(0L) { while (true) { value = System.currentTimeMillis(); kotlinx.coroutines.delay(1000) } }
+    val now by produceWhileVisible(0L, Unit) { while (true) { value = System.currentTimeMillis(); kotlinx.coroutines.delay(1000) } }
     val pg = com.yourtime.app.service.PaymentGuard
     val fmt = remember { java.text.SimpleDateFormat("HH:mm:ss", Locale.US) }
     val text = remember(now) {

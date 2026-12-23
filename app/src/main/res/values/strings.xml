@@ -395,6 +395,7 @@
         <item>When the limit is reached: Warning only, or Close the app.</item>
         <item>With Close the app, choose a break (none, 5 or 10 minutes) before the app can be opened again.</item>
         <item>Daily total resets at: the time your Today count starts again. Midnight by default.</item>
+        <item>Daily limit per app: after this many reels in one app, reels there stay blocked until the daily reset.</item>
     </string-array>
 
     <string-array name="guide_p13">

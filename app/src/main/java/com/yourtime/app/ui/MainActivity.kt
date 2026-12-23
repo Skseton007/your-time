@@ -57,7 +57,18 @@ import com.yourtime.app.data.Repo
 import com.yourtime.app.service.GuardService
 import com.yourtime.app.service.Notifier
 import com.yourtime.app.util.LocaleUtil
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
+
+/** produceState for timers: runs only while the screen is visible, so nothing ticks after the app is left. */
+@Composable
+fun <T> produceWhileVisible(initial: T, key: Any?, block: suspend androidx.compose.runtime.ProduceStateScope<T>.() -> Unit): State<T> {
+    val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    return produceState(initial, key, owner) {
+        val scope = this
+        owner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) { scope.block() }
+    }
+}
 
 /** Bumped on every onResume so permission checks re-run after returning from system settings. */
 object UiTick { val resume = mutableIntStateOf(0) }
@@ -103,7 +114,7 @@ fun rememberPerms(): Perms {
 }
 
 @Composable
-fun rememberNowMs(active: Boolean): State<Long> = produceState(System.currentTimeMillis(), active) {
+fun rememberNowMs(active: Boolean): State<Long> = produceWhileVisible(System.currentTimeMillis(), active) {
     while (active) { value = System.currentTimeMillis(); delay(500) }
 }
 

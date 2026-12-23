@@ -15,7 +15,7 @@
   <img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white">
   <img alt="Offline" src="https://img.shields.io/badge/internet-not%20used-blue">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.5.0-orange">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.7.0-orange">
 </p>
 
 ---
@@ -100,6 +100,7 @@ On top of the modes you get Focus mode, schedules, keyword filters, limits, stat
   - A **match log** shows what was caught in the last 7 days.
 - **Limits** (Counter mode): session limit, *warning only* or *close the app*, a 5 or 10 minute break,
   and the time your daily count resets.
+- **Daily limit per app**: after 20 / 50 / 100 / 200 reels in one app, reels there stay blocked until the daily reset.
 - **Safety countdown**: turning protection off, relaxing a mode, removing an app, keyword or schedule,
   and turning off Focus mode all wait for a countdown (30 s default, minimum 5 s) you can cancel.
 - **Stats**: reels per day, week and month, per app, including apps you have removed.
@@ -219,7 +220,7 @@ what was caught.
 > spare account first.
 
 ### Limits
-Settings → Limits: session limit, what happens at the limit, break length, daily reset time and the
+Settings → Limits: session limit, what happens at the limit, break length, daily limit per app, daily reset time and the
 safety countdown length.
 
 ### Backup
@@ -323,6 +324,8 @@ app/src/main/
 │   │   ├── Overlays.kt            # covers, counter, banners, dialogs
 │   │   ├── PaymentGuard.kt        # payment / bank app handling
 │   │   ├── SelfCheck.kt           # permission check + attention card
+│   │   ├── FrontWatch.kt          # Android's "app came to the front" callback
+│   │   ├── ReviveAlarm.kt         # non-waking 60 s alarm: restart after the phone killed the app
 │   │   ├── WatchdogJob.kt         # 15-min restart job
 │   │   ├── ComponentGuard.kt      # hides the service while protection is off
 │   │   ├── BootReceiver.kt        # start after reboot
@@ -419,9 +422,9 @@ Yes, but with a countdown (30 s by default). That's on purpose. You can lower it
 
 **Does it drain the battery?**
 In switcher mode it is fully off outside your chosen apps. The switcher sleeps with the screen off, on
-the lock screen and while protection is off; while you use other apps it does one small check every
-2 seconds (faster on the home screen and right after you unlock or change apps). No wake locks, alarms
-or network.
+the lock screen and while protection is off. While you use other apps it does not poll: Android tells it when a
+chosen app opens (one safety look every 30 seconds; phones without that callback fall back to light polling).
+No wake locks, no network, and its one recovery alarm never wakes the phone.
 
 **Does it need root?**
 No. The optional `adb` command is run once from a computer; no root needed.

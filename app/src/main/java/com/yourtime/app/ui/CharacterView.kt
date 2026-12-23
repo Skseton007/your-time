@@ -111,7 +111,7 @@ class CharacterView(ctx: Context) : FrameLayout(ctx) {
 
     private val tick = object : Runnable {
         override fun run() {
-            if (!running) return
+            if (!running || !shown) return
             // Not in the middle of a blink (it would keep its eyes closed).
             if (animUntil != 0L && SystemClock.uptimeMillis() >= animUntil && (SystemClock.uptimeMillis() / 1000f) % 4.2f > 0.3f) { stop(); return }
             val l = lottie
@@ -172,8 +172,20 @@ class CharacterView(ctx: Context) : FrameLayout(ctx) {
         animUntil = 0L
         if (running) return
         running = true
-        webp?.start()
-        h.post(tick)
+        if (shown) { webp?.start(); h.post(tick) }
+    }
+
+    private var shown = true
+
+    /** App left or screen off: no frames at all (it used to keep running at 30 fps behind the Settings screen). */
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        val now = visibility == View.VISIBLE
+        if (now == shown) return
+        shown = now
+        h.removeCallbacks(tick)
+        if (!running) return
+        if (now) { webp?.start(); h.post(tick) } else webp?.stop()
     }
 
     fun stop() {
